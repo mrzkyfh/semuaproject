@@ -1,0 +1,25 @@
+{
+  "validUser": {
+    "id": "usr_001",
+    "name": "Alice Cashier",
+    "email": "alice@posapp.dev",
+    "password": "Test@1234",
+    "role": "cashier",
+    "storeId": "store_001"
+  },
+  "adminUser": {
+    "id": "usr_002",
+    "name": "Bob Admin",
+    "email": "bob@posapp.dev",
+    "password": "Admin@5678",
+    "role": "admin",
+    "storeId": "store_001"
+  },
+  "invalidUser": {
+    "email": "notauser@posapp.dev",
+    "password": "wrongpassword"
+  },
+  "missingFieldsUser": {
+    "email": "incomplete@posapp.dev"
+  }
+}

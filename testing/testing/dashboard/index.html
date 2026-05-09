@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS Testing Dashboard</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f1117;color:#e2e8f0;min-height:100vh}
+
+    header{background:#1a1d27;border-bottom:1px solid #2d3148;padding:16px 32px;display:flex;align-items:center;justify-content:space-between}
+    header h1{font-size:18px;font-weight:600;color:#fff}
+    header h1 span{color:#6366f1}
+    .badge{background:#1e293b;border:1px solid #334155;border-radius:6px;padding:4px 12px;font-size:12px;color:#94a3b8}
+    .badge strong{color:#6366f1}
+    #last-run{font-size:12px;color:#64748b}
+
+    main{padding:24px 32px;max-width:1300px;margin:0 auto}
+
+    /* cards */
+    .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px}
+    .card{background:#1a1d27;border:1px solid #2d3148;border-radius:12px;padding:18px;text-align:center}
+    .card .lbl{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+    .card .val{font-size:30px;font-weight:700}
+    .c-total .val{color:#e2e8f0} .c-pass .val{color:#22c55e}
+    .c-fail  .val{color:#ef4444} .c-skip .val{color:#f59e0b}
+    .c-dur   .val{color:#6366f1;font-size:22px}
+
+    /* progress */
+    .prog-wrap{margin-bottom:24px}
+    .prog-meta{display:flex;justify-content:space-between;font-size:13px;color:#94a3b8;margin-bottom:6px}
+    .prog-bar{height:8px;background:#1e293b;border-radius:99px;overflow:hidden}
+    .prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .5s ease}
+
+    /* controls */
+    .controls{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;align-items:center}
+    input[type=text]{flex:1;min-width:280px;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:9px 14px;color:#e2e8f0;font-size:13px}
+    input[type=text]:focus{outline:none;border-color:#6366f1}
+    .btn{padding:9px 18px;border-radius:8px;border:none;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s}
+    .btn:hover{opacity:.8}
+    .btn:disabled{opacity:.4;cursor:not-allowed}
+    .btn-run{background:#6366f1;color:#fff}
+    .btn-grp{background:#1e293b;color:#94a3b8;border:1px solid #334155}
+    .btn-rst{background:#ef4444;color:#fff}
+
+    /* how-to box */
+    .howto{background:#1a1d27;border:1px solid #2d3148;border-radius:12px;padding:20px 24px;margin-bottom:24px;font-size:13px;line-height:1.8;color:#94a3b8}
+    .howto h3{color:#e2e8f0;font-size:14px;margin-bottom:10px}
+    .howto code{background:#0f1117;border:1px solid #2d3148;border-radius:4px;padding:2px 7px;color:#a5b4fc;font-size:12px}
+    .howto .step{display:flex;gap:10px;margin-bottom:6px}
+    .howto .num{background:#312e81;color:#a5b4fc;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+    /* results */
+    .sec-title{font-size:12px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+    .group{margin-bottom:18px;border:1px solid #2d3148;border-radius:10px;overflow:hidden}
+    .group-hdr{background:#1e293b;padding:12px 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+    .group-hdr .gstat{margin-left:auto;font-size:12px;color:#64748b}
+    table{width:100%;border-collapse:collapse}
+    tr{border-bottom:1px solid #1a1d27}
+    tr:last-child{border-bottom:none}
+    tr:hover{background:#1a1d2788}
+    td{padding:10px 16px;font-size:13px;vertical-align:top}
+    td.ico{width:28px;text-align:center;padding-top:11px}
+    td.name{color:#cbd5e1}
+    td.dur{color:#64748b;font-size:12px;text-align:right;width:70px;white-space:nowrap}
+    td.err{color:#fca5a5;font-size:11px;font-family:monospace;padding-top:0;padding-bottom:10px;padding-left:44px}
+
+    .spinner{display:inline-block;width:13px;height:13px;border:2px solid #334155;border-top-color:#6366f1;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .empty{text-align:center;padding:50px 20px;color:#475569}
+    .empty .ico{font-size:44px;margin-bottom:10px}
+
+    /* result file box */
+    .result-file{background:#1a1d27;border:1px solid #2d3148;border-radius:10px;padding:16px 20px;margin-bottom:24px;font-size:13px}
+    .result-file h3{color:#e2e8f0;font-size:13px;margin-bottom:10px}
+    .result-file textarea{width:100%;background:#0f1117;border:1px solid #2d3148;border-radius:6px;color:#94a3b8;font-family:monospace;font-size:11px;padding:10px;resize:vertical;min-height:80px}
+    .result-file .btn-load{margin-top:8px}
+
+    #toast{position:fixed;bottom:20px;right:20px;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:11px 18px;font-size:13px;color:#e2e8f0;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;z-index:999}
+    #toast.show{opacity:1;transform:translateY(0)}
+    #toast.ok{border-color:#22c55e;color:#86efac}
+    #toast.err{border-color:#ef4444;color:#fca5a5}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧪 POS <span>Testing Dashboard</span></h1>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="badge">ENV: <strong id="env-lbl">workers</strong></div>
+    <span id="last-run">Belum pernah dijalankan</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOW TO USE -->
+  <div class="howto">
+    <h3>📋 Cara Pakai Dashboard Ini</h3>
+    <div class="step"><div class="num">1</div><div>Buka terminal, masuk ke folder testing: <code>cd testing</code></div></div>
+    <div class="step"><div class="num">2</div><div>Jalankan test dan simpan hasilnya ke JSON: <code>TEST_ENV=workers npm run test:json</code></div></div>
+    <div class="step"><div class="num">3</div><div>Klik tombol <strong style="color:#6366f1">▶ Muat Hasil Test</strong> di bawah untuk tampilkan hasilnya di sini</div></div>
+    <div class="step"><div class="num">4</div><div>Atau paste isi file <code>reports/results.json</code> ke kotak teks lalu klik <strong>Load</strong></div></div>
+  </div>
+
+  <!-- URL + RUN -->
+  <div class="controls">
+    <input type="text" id="url-input" value="https://omzetai-backend.mrzkyfh.workers.dev" placeholder="https://your-worker.workers.dev" />
+    <button class="btn btn-run" onclick="tryDirectRun()">▶ Test Langsung (butuh CORS)</button>
+    <button class="btn btn-rst" onclick="clearAll()">🗑 Reset</button>
+  </div>
+
+  <!-- LOAD FROM FILE -->
+  <div class="result-file">
+    <h3>📂 Muat Hasil dari Terminal</h3>
+    <p style="color:#64748b;font-size:12px;margin-bottom:8px">Jalankan <code style="background:#0f1117;border:1px solid #2d3148;border-radius:4px;padding:2px 6px;color:#a5b4fc">TEST_ENV=workers npm run test:json</code> di terminal, lalu paste isi <code style="background:#0f1117;border:1px solid #2d3148;border-radius:4px;padding:2px 6px;color:#a5b4fc">reports/results.json</code> di sini:</p>
+    <textarea id="json-input" placeholder='Paste isi file reports/results.json di sini...'></textarea>
+    <button class="btn btn-run btn-load" onclick="loadFromJson()">📥 Load & Tampilkan</button>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+    <div class="card c-total"><div class="lbl">Total</div><div class="val" id="s-total">—</div></div>
+    <div class="card c-pass"> <div class="lbl">✅ Pass</div><div class="val" id="s-pass">—</div></div>
+    <div class="card c-fail"> <div class="lbl">❌ Fail</div><div class="val" id="s-fail">—</div></div>
+    <div class="card c-skip"> <div class="lbl">⏭ Skip</div><div class="val" id="s-skip">—</div></div>
+    <div class="card c-dur">  <div class="lbl">⏱ Durasi</div><div class="val" id="s-dur">—</div></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span id="prog-txt">Belum ada hasil</span>
+      <span id="prog-pct"></span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="sec-title">Hasil Test</div>
+  <div id="results">
+    <div class="empty"><div class="ico">🔬</div><p>Jalankan test dari terminal lalu muat hasilnya di atas</p></div>
+  </div>
+
+</main>
+<div id="toast"></div>
+
+<script>
+// ─── Direct fetch test (butuh CORS aktif di Workers) ──────────────────────────
+const DIRECT_TESTS = [
+  { group:'Health Check', icon:'🏥', name:'GET / → 200 + status ok',
+    fn: async b => { const r=await f(b,'/','GET'); ok(r.status===200,`Got ${r.status}`); const d=await r.json(); ok(d.status==='ok',`status bukan "ok": ${JSON.stringify(d)}`); } },
+  { group:'Health Check', icon:'🏥', name:'GET / → ada field "message" dan "version"',
+    fn: async b => { const r=await f(b,'/','GET'); const d=await r.json(); ok(d.message,`Tidak ada field message`); ok(d.version,`Tidak ada field version`); } },
+  { group:'Health Check', icon:'🏥', name:'GET / → message mengandung "OmzetAi"',
+    fn: async b => { const r=await f(b,'/','GET'); const d=await r.json(); ok(d.message.includes('OmzetAi'),`Message: ${d.message}`); } },
+
+  { group:'Products API', icon:'📦', name:'GET /api/products → 200',
+    fn: async b => { const r=await f(b,'/api/products','GET'); ok(r.status===200,`Got ${r.status}`); } },
+  { group:'Products API', icon:'📦', name:'GET /api/products → ada field "products" (array)',
+    fn: async b => { const r=await f(b,'/api/products','GET'); const d=await r.json(); ok(d.products!==undefined,`Tidak ada field "products"`); ok(Array.isArray(d.products),`"products" bukan array`); } },
+
+  { group:'Transactions', icon:'💳', name:'GET /api/transactions → 200',
+    fn: async b => { const r=await f(b,'/api/transactions','GET'); ok(r.status===200,`Got ${r.status}`); } },
+  { group:'Transactions', icon:'💳', name:'GET /api/transactions → ada field "transactions" (array)',
+    fn: async b => { const r=await f(b,'/api/transactions','GET'); const d=await r.json(); ok(d.transactions!==undefined,`Tidak ada field "transactions"`); ok(Array.isArray(d.transactions),`"transactions" bukan array`); } },
+  { group:'Transactions', icon:'💳', name:'POST /api/checkout → 400/500 untuk items kosong',
+    fn: async b => { const r=await f(b,'/api/checkout','POST',{items:[],total:0,metode_bayar:'tunai'}); ok([400,500].includes(r.status),`Got ${r.status}`); } },
+
+  { group:'Dashboard', icon:'📊', name:'GET /api/dashboard → 200 atau 503',
+    fn: async b => { const r=await f(b,'/api/dashboard','GET'); ok([200,503].includes(r.status),`Got ${r.status}`); } },
+  { group:'Dashboard', icon:'📊', name:'GET /api/reports?range=today → 200 atau 503',
+    fn: async b => { const r=await f(b,'/api/reports?range=today','GET'); ok([200,503].includes(r.status),`Got ${r.status}`); } },
+  { group:'Dashboard', icon:'📊', name:'GET /api/reports?range=week → 200 atau 503',
+    fn: async b => { const r=await f(b,'/api/reports?range=week','GET'); ok([200,503].includes(r.status),`Got ${r.status}`); } },
+
+  { group:'AI Features', icon:'🤖', name:'GET /api/ai-insights → 200 atau 500',
+    fn: async b => { const r=await f(b,'/api/ai-insights','GET'); ok([200,500].includes(r.status),`Got ${r.status}`); } },
+  { group:'AI Features', icon:'🤖', name:'POST /api/ai-chat → 400 untuk body kosong',
+    fn: async b => { const r=await f(b,'/api/ai-chat','POST',{}); ok(r.status===400,`Got ${r.status}`); } },
+  { group:'AI Features', icon:'🤖', name:'POST /api/ai-chat → 200 dengan message valid',
+    fn: async b => { const r=await f(b,'/api/ai-chat','POST',{message:'Produk apa yang paling laris?'}); ok([200,500].includes(r.status),`Got ${r.status}`); } },
+
+  { group:'Security', icon:'🔒', name:'XSS di nama produk → tidak di-echo balik',
+    fn: async b => { const r=await f(b,'/api/products','POST',{nama:'<script>alert(1)</script>',harga:1000,stok:10}); const t=await r.text(); ok(!t.includes('<script>'),`Response mengandung tag <script>!`); } },
+  { group:'Security', icon:'🔒', name:'JWT palsu di /api/transactions → tidak crash (200/401)',
+    fn: async b => { const r=await f(b,'/api/transactions','GET',null,{fakeToken:true}); ok([200,401,403].includes(r.status),`Got ${r.status}`); } },
+];
+
+function ok(cond, msg){ if(!cond) throw new Error(msg); }
+
+async function f(base, path, method, body=null, opts={}){
+  const h={'Content-Type':'application/json'};
+  if(opts.fakeToken) h['Authorization']='Bearer fake.token.here';
+  else if(!opts.noAuth && window._tok) h['Authorization']=`Bearer ${window._tok}`;
+  const init={method,headers:h};
+  if(body && method!=='GET') init.body=JSON.stringify(body);
+  return fetch(base+path, init);
+}
+
+// ─── Direct run (CORS required) ───────────────────────────────────────────────
+let running=false;
+async function tryDirectRun(){
+  if(running) return;
+  running=true;
+  window._tok=null;
+  const base=document.getElementById('url-input').value.trim().replace(/\/$/,'');
+  if(!base){ toast('Masukkan URL dulu!','err'); running=false; return; }
+
+  const state={};
+  DIRECT_TESTS.forEach((_,i)=>{ state[i]={status:'running',dur:0,err:null}; });
+  renderDirect(state);
+
+  for(let i=0;i<DIRECT_TESTS.length;i++){
+    const t=DIRECT_TESTS[i], s=Date.now();
+    try{ await t.fn(base); state[i]={status:'pass',dur:Date.now()-s,err:null}; }
+    catch(e){ state[i]={status:'fail',dur:Date.now()-s,err:e.message}; }
+    renderDirect(state);
+  }
+  updateStats(state);
+  document.getElementById('last-run').textContent='Terakhir: '+new Date().toLocaleTimeString('id-ID');
+  running=false;
+}
+
+function renderDirect(state){
+  // group by group name
+  const groups={};
+  DIRECT_TESTS.forEach((t,i)=>{
+    if(!groups[t.group]) groups[t.group]={icon:t.icon,tests:[]};
+    groups[t.group].tests.push({...t, idx:i, r:state[i]});
+  });
+
+  document.getElementById('results').innerHTML = Object.entries(groups).map(([name,g])=>{
+    const pass=g.tests.filter(t=>t.r?.status==='pass').length;
+    const fail=g.tests.filter(t=>t.r?.status==='fail').length;
+    const run =g.tests.filter(t=>t.r?.status==='running').length;
+    const rows=g.tests.map(t=>{
+      const r=t.r||{};
+      const ico=r.status==='pass'?'✅':r.status==='fail'?'❌':`<span class="spinner"></span>`;
+      const errRow=r.err?`<tr><td></td><td colspan="2" class="err">⚠ ${esc(r.err)}</td></tr>`:'';
+      return `<tr><td class="ico">${ico}</td><td class="name">${esc(t.name)}</td><td class="dur">${r.status!=='running'?r.dur+'ms':'...'}</td></tr>${errRow}`;
+    }).join('');
+    const stat=run>0?`<span class="spinner"></span> running`:`✅ ${pass} &nbsp; ❌ ${fail}`;
+    return `<div class="group"><div class="group-hdr"><span>${g.icon}</span><span>${name}</span><span class="gstat">${stat}</span></div><table>${rows}</table></div>`;
+  }).join('');
+}
+
+// ─── Load from JSON (terminal output) ────────────────────────────────────────
+function loadFromJson(){
+  const raw=document.getElementById('json-input').value.trim();
+  if(!raw){ toast('Paste JSON dulu!','err'); return; }
+  let data;
+  try{ data=JSON.parse(raw); }
+  catch(e){ toast('JSON tidak valid: '+e.message,'err'); return; }
+
+  // Support both mocha JSON reporter format and custom format
+  let tests=[];
+  if(data.tests) tests=data.tests; // mocha --reporter json
+  else if(Array.isArray(data)) tests=data;
+  else { toast('Format JSON tidak dikenali','err'); return; }
+
+  // Build state from JSON
+  const groups={};
+  tests.forEach(t=>{
+    const grp=t.fullTitle?.split(' ')[0]||t.suite||'General';
+    if(!groups[grp]) groups[grp]={icon:'🧪',tests:[]};
+    groups[grp].tests.push({
+      name: t.title||t.name||'Unknown',
+      r:{
+        status: t.err||t.error ? 'fail' : (t.pending ? 'skip' : 'pass'),
+        dur: t.duration||0,
+        err: t.err?.message||t.error||null
+      }
+    });
+  });
+
+  document.getElementById('results').innerHTML = Object.entries(groups).map(([name,g])=>{
+    const pass=g.tests.filter(t=>t.r.status==='pass').length;
+    const fail=g.tests.filter(t=>t.r.status==='fail').length;
+    const rows=g.tests.map(t=>{
+      const ico=t.r.status==='pass'?'✅':t.r.status==='fail'?'❌':'⏭';
+      const errRow=t.r.err?`<tr><td></td><td colspan="2" class="err">⚠ ${esc(t.r.err)}</td></tr>`:'';
+      return `<tr><td class="ico">${ico}</td><td class="name">${esc(t.name)}</td><td class="dur">${t.r.dur}ms</td></tr>${errRow}`;
+    }).join('');
+    return `<div class="group"><div class="group-hdr"><span>${g.icon}</span><span>${name}</span><span class="gstat">✅ ${pass} &nbsp; ❌ ${fail}</span></div><table>${rows}</table></div>`;
+  }).join('');
+
+  // Build state for stats
+  const flatState={};
+  tests.forEach((t,i)=>{
+    flatState[i]={
+      status: t.err||t.error?'fail':(t.pending?'skip':'pass'),
+      dur: t.duration||0, err: null
+    };
+  });
+  updateStats(flatState);
+  document.getElementById('last-run').textContent='Dimuat: '+new Date().toLocaleTimeString('id-ID');
+  toast('Hasil berhasil dimuat!','ok');
+}
+
+// ─── Stats ────────────────────────────────────────────────────────────────────
+function updateStats(state){
+  const all=Object.values(state);
+  const total=all.length, pass=all.filter(r=>r.status==='pass').length;
+  const fail=all.filter(r=>r.status==='fail').length, skip=all.filter(r=>r.status==='skip').length;
+  const dur=all.reduce((s,r)=>s+(r.dur||0),0);
+  const pct=total>0?Math.round(pass/total*100):0;
+  document.getElementById('s-total').textContent=total;
+  document.getElementById('s-pass').textContent=pass;
+  document.getElementById('s-fail').textContent=fail;
+  document.getElementById('s-skip').textContent=skip;
+  document.getElementById('s-dur').textContent=dur>1000?(dur/1000).toFixed(1)+'s':dur+'ms';
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-txt').textContent=fail>0?`${fail} test gagal`:pass===total?'🎉 Semua test lulus!':`${pass} dari ${total} lulus`;
+  if(fail===0&&pass>0) toast('🎉 Semua test lulus!','ok');
+  else if(fail>0) toast(`❌ ${fail} test gagal`,'err');
+}
+
+function clearAll(){
+  document.getElementById('results').innerHTML='<div class="empty"><div class="ico">🔬</div><p>Jalankan test dari terminal lalu muat hasilnya di atas</p></div>';
+  document.getElementById('json-input').value='';
+  ['s-total','s-pass','s-fail','s-skip','s-dur'].forEach(id=>document.getElementById(id).textContent='—');
+  document.getElementById('prog-fill').style.width='0%';
+  document.getElementById('prog-pct').textContent='';
+  document.getElementById('prog-txt').textContent='Belum ada hasil';
+  document.getElementById('last-run').textContent='Belum pernah dijalankan';
+  window._tok=null;
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+let _tt;
+function toast(msg,type=''){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className='show '+type;
+  clearTimeout(_tt); _tt=setTimeout(()=>el.className='',3000);
+}
+</script>
+</body>
+</html>

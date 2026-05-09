@@ -1,0 +1,36 @@
+{
+  "validTransaction": {
+    "id": "txn_001",
+    "storeId": "store_001",
+    "cashierId": "usr_001",
+    "items": [
+      { "productId": "prod_001", "name": "Coffee", "qty": 2, "price": 4.5 },
+      { "productId": "prod_002", "name": "Croissant", "qty": 1, "price": 3.0 }
+    ],
+    "subtotal": 12.0,
+    "tax": 1.2,
+    "total": 13.2,
+    "paymentMethod": "cash",
+    "status": "completed",
+    "createdAt": "2026-05-05T08:00:00Z"
+  },
+  "pendingTransaction": {
+    "id": "txn_002",
+    "storeId": "store_001",
+    "cashierId": "usr_001",
+    "items": [
+      { "productId": "prod_003", "name": "Latte", "qty": 1, "price": 5.0 }
+    ],
+    "subtotal": 5.0,
+    "tax": 0.5,
+    "total": 5.5,
+    "paymentMethod": "card",
+    "status": "pending",
+    "createdAt": "2026-05-05T09:30:00Z"
+  },
+  "invalidTransaction": {
+    "storeId": "",
+    "items": [],
+    "total": -1
+  }
+}

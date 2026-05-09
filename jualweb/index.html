@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasa Pembuatan Website untuk UMKM & Bisnis</title>
+
+  <!-- FONT MODERN -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- CSS utama -->
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="icon" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" sizes="256x256" href="images/favicon-256-centered-bigger.png">
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- ========== NAVBAR ========== -->
+    <header>
+      <div class="container">
+        <div class="nav">
+          <div class="logo">
+            <img src="images/lgoga.png" alt="Eclipse Studio" class="logo-img">
+            <span class="logo-text">Eclipse Studio</span>
+          </div>
+
+          <nav class="nav-links">
+            <a href="#pricing">Paket</a>
+            <a href="#portfolio">Portofolio</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+
+          <!-- ✅ MOBILE MENU TOGGLE (TAMBAHAN SAJA) -->
+          <button class="nav-toggle"
+                  aria-label="Buka menu"
+                  aria-expanded="false"
+                  type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <button class="btn btn-primary nav-cta" onclick="openWhatsApp()">
+            <span class="btn-icon">💬</span>
+            Konsultasi
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+
+            <!-- LEFT -->
+            <div data-aos="fade-right">
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Jasa pembuatan website untuk UMKM & bisnis lokal
+              </div>
+
+              <h1 class="hero-title">
+                Website profesional,<br>
+                <span class="gradient">rasa agency luar negeri</span><br>
+                dengan harga yang tetap masuk akal.
+              </h1>
+
+              <p class="hero-subtitle">
+                Kami bantu bisnis Anda punya website cepat, modern, dan siap dipakai.
+                Tanpa ribet teknis, cukup ngobrol lewat WhatsApp.
+              </p>
+
+              <div class="hero-cta-row">
+                <button class="btn btn-primary" onclick="openWhatsApp('Konsultasi Website')">
+                  <span class="btn-icon">⚡</span>
+                  Konsultasi gratis sekarang
+                </button>
+                <a href="#pricing" class="btn btn-outline">
+                  Lihat paket & harga
+                </a>
+              </div>
+
+              <div class="hero-note">
+                <span class="hero-note-dot"></span>
+                Rata-rata website selesai dalam 7–10 hari kerja.
+              </div>
+
+              <div class="hero-metrics">
+                <div class="metric">
+                  <strong>20+ proyek</strong>
+                  Website UMKM & toko online
+                </div>
+                <div class="metric">
+                  <strong>3x lebih cepat</strong>
+                  Dari bikin sendiri tanpa panduan
+                </div>
+                <div class="metric">
+                  <strong>Support WA</strong>
+                  Setelah website go-live
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT PREVIEW -->
+            <div class="hero-preview" data-aos="fade-left">
+              <div class="preview-card">
+                <div class="preview-header">
+                  <div class="preview-dots">
+                    <div class="preview-dot"></div>
+                    <div class="preview-dot"></div>
+                    <div class="preview-dot"></div>
+                  </div>
+                  <div>client-umkm.co.id</div>
+                </div>
+
+                <div class="preview-body">
+                  <div class="preview-hero">
+                    <div class="preview-pill">Landing Page • Online Store</div>
+                    <div class="preview-title">Kami bangun website yang fokus ke penjualan.</div>
+                    <div class="preview-sub">
+                      Tampilan modern, mobile friendly, dan teroptimasi untuk membuat pengunjung lebih mudah jadi pelanggan.
+                    </div>
+                    <div class="preview-btn-row">
+                      <button class="preview-btn preview-btn-primary">Lihat contoh demo</button>
+                      <button class="preview-btn preview-btn-ghost">Request penawaran →</button>
+                    </div>
+                  </div>
+
+                  <div class="preview-lower">
+                    <div class="preview-packages">
+                      <div class="preview-package">
+                        <span class="label">Landing Page</span>
+                        <span class="price">Mulai 1,5 jt</span>
+                      </div>
+                      <div class="preview-package">
+                        <span class="label">Company Profile</span>
+                        <span class="price">Mulai 2,5 jt</span>
+                      </div>
+                      <div class="preview-package">
+                        <span class="label">Online Store</span>
+                        <span class="price">Mulai 4 jt</span>
+                      </div>
+                      <div class="preview-tag">Harga fleksibel sesuai kebutuhan dan kompleksitas.</div>
+                    </div>
+
+                    <div class="preview-metrics-right">
+                      <div class="preview-metrics-right-title">Hasil yang klien rasakan:</div>
+                      <div class="preview-metric-row">
+                        <span>Leads via website</span>
+                        <span class="value">+120%</span>
+                      </div>
+                      <div class="preview-metric-row">
+                        <span>Waktu follow-up</span>
+                        <span class="value">-60%</span>
+                      </div>
+                      <div class="preview-metric-row">
+                        <span>Repeat client</span>
+                        <span class="value">+35%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="preview-floating-note" data-aos="zoom-in" data-aos-delay="180">
+                  <strong>Website rapi, fokus konversi.</strong>
+                  Copywriting, struktur halaman, dan desain kami sesuaikan dengan tujuan bisnis, bukan sekadar “tampil keren”.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== BANNER SLIDER (PHOTO) ========== -->
+      <section class="top-banner-slider" data-aos="fade-down">
+        <div class="container">
+          <div class="banner-slider">
+
+            <!-- SLIDE 1 -->
+            <div class="banner-slide" style="background-image:url('images/banner/banner1.jpeg')">
+              <div class="banner-overlay">
+                <span class="banner-badge">PROMO</span>
+                <h3>Website UMKM Profesional</h3>
+                <p>Tampilan modern, cepat, dan siap bantu jualan online.</p>
+                <button class="btn btn-primary" onclick="openWhatsApp('Saya tertarik promo website UMKM')">
+                  Konsultasi Sekarang
+                </button>
+              </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="banner-slide" style="background-image:url('images/banner/banner2.jpeg')">
+              <div class="banner-overlay">
+                <span class="banner-badge">SEKOLAH</span>
+                <h3>Website Profil Sekolah</h3>
+                <p>Profil resmi, PPDB online, dan informasi terstruktur.</p>
+                <a href="#pricing" class="btn btn-outline">Lihat Paket</a>
+              </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="banner-slide is-active" style="background-image:url('images/banner/banner3.jpeg')">
+              <div class="banner-overlay">
+                <span class="banner-badge">BISNIS</span>
+                <h3>Landing Page Konversi Tinggi</h3>
+                <p>Fokus leads, WhatsApp, dan kemudahan follow-up.</p>
+                <button class="btn btn-primary" onclick="openWhatsApp('Saya mau landing page')">
+                  Mulai Sekarang
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PRICING ========== -->
+      <section id="pricing">
+        <div class="container">
+          <div class="section-header" data-aos="fade-up">
+            <div>
+              <div class="section-title">Paket & kisaran harga</div>
+              <div class="section-subtitle">
+                Harga bisa disesuaikan dengan fitur dan kompleksitas. Berikut kisaran paket untuk membantu Anda memulai perencanaan budget.
+              </div>
+            </div>
+            <button class="btn btn-outline" onclick="openWhatsApp('Minta detail paket & harga')">
+              Tanya detail paket →
+            </button>
+          </div>
+
+          <div class="pricing-grid">
+
+            <!-- PAKET 1 -->
+            <article class="price-card" data-aos="fade-up" data-aos-delay="0">
+              <div class="price-name">Landing Page UMKM / Sekolah</div>
+              <p class="price-desc">
+                Website 1 halaman untuk profil singkat usaha atau sekolah agar mudah ditemukan dan dihubungi.
+              </p>
+
+              <div class="price-value">
+                <span class="price-old">Rp 100.000</span>
+                <span class="price-new"></span>
+                Rp 75.000
+                <span class="price-note">sekali bayar</span>
+              </div>
+
+              <div class="price-subtitle">Cocok untuk:</div>
+              <ul class="price-list">
+                <li>UMKM kecil, usaha rumahan, personal brand</li>
+                <li>Sekolah/madrasah untuk profil singkat</li>
+                <li>Promosi event, PPDB, atau campaign sederhana</li>
+              </ul>
+
+              <div class="price-subtitle">Fitur utama:</div>
+              <ul class="price-list">
+                <li>1 halaman landing page</li>
+                <li>Desain responsif (mobile friendly)</li>
+                <li>Tombol WhatsApp / kontak cepat</li>
+                <li>Basic SEO (title, meta, heading)</li>
+                <li>Publish ke hosting / Cloudflare Pages</li>
+                <li>free hosting dan domain permanen (gabisa milih bisa ubah sendiri)</li>
+                <li>desain responsif (mobile & desktop)</li>
+                <li>3x revisi</li>
+                <li>garansi maintenance 15 hari</li>
+              </ul>
+
+              <div class="price-footer">
+                <button class="btn btn-outline" onclick="openWhatsApp('Saya tertarik Paket Landing Page Rp 75.000')">
+                  Pilih Paket Landing
+                </button>
+                <span>Solusi cepat & hemat untuk mulai tampil online.</span>
+              </div>
+            </article>
+
+            <!-- PAKET 2 -->
+            <article class="price-card" data-aos="fade-up" data-aos-delay="80">
+              <div class="price-badge">Paling direkomendasikan</div>
+              <div class="price-name">Profil UMKM / Sekolah</div>
+              <p class="price-desc">
+                Landing page profesional dengan struktur lengkap untuk meningkatkan kepercayaan dan konversi.
+              </p>
+
+              <div class="price-value">
+                <span class="price-old">Rp 400.000</span>
+                <span class="price-new"></span>
+                Rp 350.000
+                <span class="price-note">sekali bayar</span>
+              </div>
+
+              <div class="price-subtitle">Cocok untuk:</div>
+              <ul class="price-list">
+                <li>UMKM berkembang (butuh tampil lebih profesional)</li>
+                <li>Sekolah/madrasah untuk profil resmi & kegiatan</li>
+                <li>Jasa, klinik, studio, lembaga kursus</li>
+              </ul>
+
+              <div class="price-subtitle">Fitur utama:</div>
+              <ul class="price-list">
+                <li>1 landing page profesional (Hero, Layanan/Program, Keunggulan, Galeri, CTA, Kontak)</li>
+                <li>Animasi halus (AOS) & tampilan modern</li>
+                <li>Integrasi WhatsApp, form kontak, & Google Maps</li>
+                <li>Basic SEO (title, meta, heading)</li>
+                <li>free hosting dan domain permanen (gabisa milih bisa ubah sendiri)</li>
+                <li>desain responsif (mobile & desktop)</li>
+                <li>3x revisi</li>
+                <li>garansi maintenance 15 hari</li>
+              </ul>
+
+              <div class="price-footer">
+                <button class="btn btn-primary" onclick="openWhatsApp('Saya tertarik Paket Profil Rp 350.000')">
+                  Diskusikan Paket Profil
+                </button>
+                <span>Terbaik untuk UMKM & sekolah yang ingin terlihat rapi dan terpercaya.</span>
+              </div>
+            </article>
+
+            <!-- PAKET 3 -->
+            <article class="price-card" data-aos="fade-up" data-aos-delay="160">
+              <div class="price-name">Website Lengkap UMKM / Sekolah</div>
+              <p class="price-desc">
+                Website multi-halaman untuk kebutuhan resmi, informasi lengkap, dan citra profesional.
+              </p>
+
+              <div class="price-value">
+                <span class="price-old">Rp 1.200.000</span>
+                <span class="price-new"></span>
+                Rp 1.000.000
+                <span class="price-note">sekali bayar</span>
+              </div>
+
+              <div class="price-subtitle">Cocok untuk:</div>
+              <ul class="price-list">
+                <li>Sekolah/madrasah (website resmi, profil, galeri/berita)</li>
+                <li>UMKM dengan banyak layanan/produk</li>
+                <li>UMKM dengan banyak layanan/produk</li>
+                <li>Yayasan, lembaga, organisasi</li>
+              </ul>
+
+              <div class="price-subtitle">Fitur utama:</div>
+              <ul class="price-list">
+                <li>Hingga 5 halaman (Beranda, Profil/Tentang, Layanan/Program, Galeri/Berita, Kontak)</li>
+                <li>Navigasi menu lengkap & struktur rapi</li>
+                <li>Integrasi WhatsApp, form kontak, & peta lokasi</li>
+                <li>Basic SEO & layout mobile friendly</li>
+                <li>Siap dikembangkan (tambah halaman/fitur ke depan)</li>
+                <li>free hosting dan domain permanen (gabisa milih bisa ubah sendiri)</li>
+                <li>desain responsif (mobile & desktop)</li>
+                <li>3x revisi</li>
+                <li>garansi maintenance 15 hari</li>
+              </ul>
+
+              <div class="price-footer">
+                <button class="btn btn-outline" onclick="openWhatsApp('Saya tertarik Paket Website Lengkap Rp 1.000.000')">
+                  Konsultasi Website Lengkap
+                </button>
+                <span>Cocok untuk kebutuhan jangka panjang dan tampilan resmi.</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PORTFOLIO ========== -->
+      <section id="portfolio">
+        <div class="container">
+          <div class="section-header" data-aos="fade-up">
+            <div>
+              <div class="section-title">Contoh tipe project</div>
+              <div class="section-subtitle">
+                Berikut beberapa tipe website yang bisa kami buat. Anda dapat menyesuaikan konten,
+                warna brand, dan gaya visual sesuai bisnis.
+              </div>
+            </div>
+          </div>
+
+          <div class="portfolio-grid">
+
+            <!-- PROJECT 1 -->
+            <a href="https://website-rumahkue-nuraisah.pages.dev/"
+               target="_blank"
+               class="project-card"
+               data-aos="fade-up"
+               data-aos-delay="0">
+              <div class="project-thumb">
+                <img src="images/image.png" alt="Rumah Kue Nuraisah">
+              </div>
+              <div class="project-body">
+                <div class="project-name">Rumah Kue Nuraisah</div>
+                <div class="project-type">Landing page + katalog produk</div>
+                <div class="project-meta">
+                  <span>Kuliner & UMKM</span>
+                  <span class="project-link">Kunjungi Website →</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PROJECT 2 -->
+            <a href="https://contoh-studio-demo.com"
+               target="_blank"
+               class="project-card"
+               data-aos="fade-up"
+               data-aos-delay="80">
+              <div class="project-thumb">
+                <img src="images/portfolio/studio.jpg" alt="Studio Creative">
+              </div>
+              <div class="project-body">
+                <div class="project-name">Studio Creative</div>
+                <div class="project-type">School profile modern</div>
+                <div class="project-meta">
+                  <span>Jasa & kreatif</span>
+                  <span class="project-link">Lihat Demo →</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- PROJECT 3 -->
+            <a href="https://contoh-tokogadget-demo.com"
+               target="_blank"
+               class="project-card"
+               data-aos="fade-up"
+               data-aos-delay="160">
+              <div class="project-thumb">
+                <img src="images/portfolio/gadget.jpg" alt="Toko Gadget Online">
+              </div>
+              <div class="project-body">
+                <div class="project-name">Toko Gadget Online</div>
+                <div class="project-type">Katalog + order via WA</div>
+                <div class="project-meta">
+                  <span>Retail & elektronik</span>
+                  <span class="project-link">Buka Demo →</span>
+                </div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== FAQ (ADD-ON) ========== -->
+      <section id="faq">
+        <div class="container">
+          <div class="section-header" data-aos="fade-up">
+            <div>
+              <div class="section-title">FAQ (Pertanyaan yang sering ditanyakan)</div>
+              <div class="section-subtitle">
+                Beberapa pertanyaan umum sebelum mulai. Kalau masih ragu, tinggal chat WhatsApp.
+              </div>
+            </div>
+            <button class="btn btn-outline" onclick="openWhatsApp('Saya mau tanya dulu sebelum order website')">
+              Tanya via WhatsApp →
+            </button>
+          </div>
+
+          <div class="faq-grid">
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="0">
+              <summary>
+                <span>Berapa lama pengerjaan website?</span>
+                <span class="faq-icon">+</span>
+              </summary>
+              <div class="faq-content">
+                Umumnya 7–10 hari kerja tergantung paket dan kesiapan materi. Landing page bisa lebih cepat.
+              </div>
+            </details>
+
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="60">
+              <summary>
+                <span>Materi apa saja yang perlu saya siapkan?</span>
+                <span class="faq-icon">+</span>
+              </summary>
+              <div class="faq-content">
+                Minimal: nama usaha, deskripsi singkat, layanan/produk, kontak (WA/IG), dan logo (kalau ada). Jika belum ada, bisa dibantu susun.
+              </div>
+            </details>
+
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="120">
+              <summary>
+                <span>Bisa minta revisi?</span>
+                <span class="faq-icon">+</span>
+              </summary>
+              <div class="faq-content">
+                Bisa. Revisi mengikuti paket yang dipilih. Umumnya revisi minor (teks, warna, layout kecil) aman dan cepat.
+              </div>
+            </details>
+
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="180">
+              <summary>
+                <span>Apakah harga sudah termasuk domain & hosting?</span>
+                <span class="faq-icon">+</span>
+              </summary>
+              <div class="faq-content">
+                Bisa menyesuaikan. Untuk versi hemat, bisa publish ke Cloudflare Pages (gratis). Domain & hosting premium bisa ditambahkan sesuai kebutuhan.
+              </div>
+            </details>
+
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="240">
+              <summary>
+                <span>Website bisa diakses lewat HP dan cepat?</span>
+                <span class="faq-icon">+</span>
+              </summary>
+              <div class="faq-content">
+                Iya. Desain responsif (mobile friendly) + optimasi dasar agar loading ringan dan navigasi jelas.
+              </div>
+            </details>
+
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="300">
+              <summary>
+                <span>Kalau saya belum punya contoh desain, gimana?</span>
+                <span class="faq-icon">+</span>
+              </summary>
+              <div class="faq-content">
+                Aman. Kamu cukup cerita bisnis & targetnya, nanti kami rekomendasikan struktur dan gaya visual yang cocok.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== TENTANG KAMI (PINDAH DI BAWAH FAQ) ========== -->
+      <section id="about">
+        <div class="container">
+
+          <!-- HEADER TENTANG KAMI (ADA BUTTON CTA) -->
+          <div class="section-header" data-aos="fade-up">
+            <div>
+              <div class="section-title">Tentang Kami</div>
+              <div class="section-subtitle">
+                Kami membantu UMKM dan bisnis lokal punya website yang modern, rapi, dan siap dipakai—tanpa ribet urusan teknis.
+              </div>
+            </div>
+            <button class="btn btn-outline" onclick="openWhatsApp('Saya ingin tanya tentang layanan & cara kerja Eclipse Studio')">
+              Konsultasi tentang kami →
+            </button>
+          </div>
+
+          <div class="services-grid">
+            <!-- CARD 1 -->
+            <article class="service-card" data-aos="fade-up" data-aos-delay="0">
+              <h3 class="service-title">Siapa Kami</h3>
+              <p class="service-desc">
+                Eclipse Studio lahir dari kebutuhan banyak pelaku usaha yang ingin terlihat profesional di internet,
+                tapi tidak punya waktu untuk mengurus desain, struktur halaman, sampai urusan publish.
+              </p>
+              <div class="service-tag">Tim kecil, fokus hasil yang rapi & terarah.</div>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="service-card" data-aos="fade-up" data-aos-delay="80">
+              <h3 class="service-title">Pendekatan Kami</h3>
+              <p class="service-desc">
+                Kami membangun website dengan struktur jelas, tampilan modern, dan CTA yang mudah ditemukan.
+                Karena website yang bagus bukan cuma “keren”, tapi membantu pengunjung cepat mengambil tindakan.
+              </p>
+              <div class="service-tag">Fokus: jelas → percaya → chat/aksi.</div>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="service-card" data-aos="fade-up" data-aos-delay="160">
+              <h3 class="service-title">Yang Anda Dapat</h3>
+              <p class="service-desc">
+                Mobile-friendly, ringan, dan siap dipakai untuk jualan atau promosi.
+                Kami bantu rapikan copywriting dasar, alur halaman, dan support setelah website go-live.
+              </p>
+              <div class="service-tag">Support via WhatsApp setelah live.</div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========== CTA / PROSES ========== -->
+      <section id="contact" class="cta-section">
+        <div class="container">
+          <div class="cta-box" data-aos="fade-up">
+            <div>
+              <div class="cta-title">Siap dibantu merapikan ide website Anda.</div>
+              <div class="cta-text">
+                Kirimkan gambaran singkat bisnis dan kebutuhan website melalui WhatsApp.
+                Kami akan membantu merekomendasikan tipe website, struktur halaman, dan estimasi biaya tanpa komitmen apa pun.
+              </div>
+
+              <button class="btn btn-primary" onclick="openWhatsApp('Halo, saya ingin konsultasi pembuatan website')">
+                <span class="btn-icon">💬</span>
+                Konsultasi via WhatsApp
+              </button>
+
+              <!-- CONTACT EXTRA -->
+              <div class="cta-contacts">
+                <a href="mailto:halo@webstudio.id" class="cta-contact-item">
+                  📧 halo@webstudio.id
+                </a>
+                <a href="https://www.instagram.com/eclipseworks.id?igsh=MXB1dnMxdzhnN3NsbQ==" target="_blank" class="cta-contact-item">
+                  📷 @eclipseworks.id
+                </a>
+              </div>
+
+              <div class="cta-note">
+                Tidak perlu langsung siap materi lengkap. Boleh mulai dari cerita singkat: Anda jual apa, target siapa, dan contoh website yang disukai.
+              </div>
+            </div>
+
+            <div class="cta-aside">
+              <strong>Alur kerja singkat:</strong><br>
+              1. Konsultasi kebutuhan via WhatsApp.<br>
+              2. Kami kirimkan rekomendasi struktur & paket harga.<br>
+              3. Deal & pembayaran DP (jika diperlukan).<br>
+              4. Proses desain & development.<br>
+              5. Revisi akhir, website go-live, dan serah terima panduan penggunaan.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> WebStudio.id — Jasa pembuatan website untuk UMKM & bisnis.</div>
+        <div>Made with static HTML, CSS, and a bit of JS.</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "pos-testing-suite",
+  "version": "1.0.0",
+  "description": "Automated testing infrastructure for POS full-stack application",
+  "scripts": {
+    "test:api": "mocha 'api/**/*.test.js' --reporter allure-mocha --reporter-option resultsDir=reports/allure-results --timeout 15000",
+    "test:security": "mocha 'security/**/*.test.js' --reporter allure-mocha --reporter-option resultsDir=reports/allure-results --timeout 15000",
+    "test:ui": "mocha 'ui/**/*.test.js' --reporter allure-mocha --reporter-option resultsDir=reports/allure-results --timeout 30000",
+    "test:all": "mocha '{api,security,ui}/**/*.test.js' --reporter allure-mocha --reporter-option resultsDir=reports/allure-results --timeout 15000",
+    "test:json": "mocha '{api,security}/**/*.test.js' --reporter json --timeout 15000 2>/dev/null > reports/results.json && echo 'Hasil disimpan ke reports/results.json'",
+    "test:perf": "k6 run performance/load-test.js",
+    "allure:generate": "allure generate reports/allure-results --clean -o reports/allure-report",
+    "allure:open": "allure open reports/allure-report",
+    "allure:serve": "allure serve reports/allure-results",
+    "report": "npm run allure:generate && npm run allure:open"
+  },
+  "dependencies": {
+    "axios": "^1.6.8"
+  },
+  "devDependencies": {
+    "allure-commandline": "^2.29.0",
+    "allure-mocha": "^3.7.2",
+    "chai": "^4.4.1",
+    "mocha": "^10.4.0"
+  }
+}

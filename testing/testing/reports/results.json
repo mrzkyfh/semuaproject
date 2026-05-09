@@ -1,0 +1,567 @@
+{
+  "stats": {
+    "suites": 11,
+    "tests": 27,
+    "passes": 24,
+    "pending": 0,
+    "failures": 3,
+    "start": "2026-05-05T14:02:28.637Z",
+    "end": "2026-05-05T14:02:36.409Z",
+    "duration": 7772
+  },
+  "tests": [
+    {
+      "title": "GET /api/products tanpa token → tetap bisa diakses (public) atau 401",
+      "fullTitle": "Auth & Protected Routes Akses tanpa Authorization header GET /api/products tanpa token → tetap bisa diakses (public) atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 1236,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/dashboard tanpa token → 200 atau 401",
+      "fullTitle": "Auth & Protected Routes Akses tanpa Authorization header GET /api/dashboard tanpa token → 200 atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 502,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/transactions tanpa token → 200 atau 401",
+      "fullTitle": "Auth & Protected Routes Akses tanpa Authorization header GET /api/transactions tanpa token → 200 atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 201,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/products dengan token palsu → 200 (public) atau 401",
+      "fullTitle": "Auth & Protected Routes Akses dengan JWT palsu/rusak GET /api/products dengan token palsu → 200 (public) atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 213,
+      "currentRetry": 0,
+      "err": {
+        "message": "expected 500 to be one of [ 200, 401, 403, 503 ]",
+        "showDiff": true,
+        "actual": 500,
+        "expected": [
+          200,
+          401,
+          403,
+          503
+        ],
+        "operator": "deepStrictEqual",
+        "stack": "AssertionError: expected 500 to be one of [ 200, 401, 403, 503 ]\n    at Context.<anonymous> (/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js:45:32)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      }
+    },
+    {
+      "title": "POST /api/checkout dengan token palsu → 401 atau 400",
+      "fullTitle": "Auth & Protected Routes Akses dengan JWT palsu/rusak POST /api/checkout dengan token palsu → 401 atau 400",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 210,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET / should return 200",
+      "fullTitle": "Health Check GET / should return 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/health.test.js",
+      "duration": 126,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET / should return status \"ok\"",
+      "fullTitle": "Health Check GET / should return status \"ok\"",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/health.test.js",
+      "duration": 121,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET / should return message and version",
+      "fullTitle": "Health Check GET / should return message and version",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/health.test.js",
+      "duration": 130,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "should return 200",
+      "fullTitle": "Transactions API GET /api/transactions should return 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 226,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "response harus punya field \"transactions\"",
+      "fullTitle": "Transactions API GET /api/transactions response harus punya field \"transactions\"",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 261,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "tiap transaksi harus punya id, total, status",
+      "fullTitle": "Transactions API GET /api/transactions tiap transaksi harus punya id, total, status",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 225,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "should return 400 atau 500 untuk items kosong",
+      "fullTitle": "Transactions API POST /api/checkout should return 400 atau 500 untuk items kosong",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 241,
+      "currentRetry": 0,
+      "err": {
+        "message": "expected 200 to be one of [ 400, 500 ]",
+        "showDiff": true,
+        "actual": 200,
+        "expected": [
+          400,
+          500
+        ],
+        "operator": "deepStrictEqual",
+        "stack": "AssertionError: expected 200 to be one of [ 400, 500 ]\n    at Context.<anonymous> (/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js:49:32)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      }
+    },
+    {
+      "title": "should return 400 untuk body kosong",
+      "fullTitle": "Transactions API POST /api/checkout should return 400 untuk body kosong",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 209,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "should return 200",
+      "fullTitle": "Transactions API GET /api/dashboard should return 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 488,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "response harus punya field omset dan transaksi",
+      "fullTitle": "Transactions API GET /api/dashboard response harus punya field omset dan transaksi",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 408,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/reports?range=today → 200",
+      "fullTitle": "Transactions API GET /api/reports GET /api/reports?range=today → 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 512,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/reports?range=week → 200",
+      "fullTitle": "Transactions API GET /api/reports GET /api/reports?range=week → 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 411,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "response reports harus punya total_omset dan total_transaksi",
+      "fullTitle": "Transactions API GET /api/reports response reports harus punya total_omset dan total_transaksi",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 509,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/products dengan SQL injection di field nama → ditolak atau error",
+      "fullTitle": "Security: Input Validation POST /api/products dengan SQL injection di field nama → ditolak atau error",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 245,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/products dengan XSS di field nama → tidak di-echo balik",
+      "fullTitle": "Security: Input Validation POST /api/products dengan XSS di field nama → tidak di-echo balik",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 201,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/products dengan harga negatif → ditolak",
+      "fullTitle": "Security: Input Validation POST /api/products dengan harga negatif → ditolak",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 187,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/checkout dengan total negatif → ditolak",
+      "fullTitle": "Security: Input Validation POST /api/checkout dengan total negatif → ditolak",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 182,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/checkout tanpa token → 200 (public) atau 401",
+      "fullTitle": "Security: Input Validation POST /api/checkout tanpa token → 200 (public) atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 513,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/transactions dengan JWT palsu → 200 (public) atau 401",
+      "fullTitle": "Security: Input Validation GET /api/transactions dengan JWT palsu → 200 (public) atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 194,
+      "currentRetry": 0,
+      "err": {
+        "message": "expected 500 to be one of [ 200, 401, 403, 503 ]",
+        "showDiff": true,
+        "actual": 500,
+        "expected": [
+          200,
+          401,
+          403,
+          503
+        ],
+        "operator": "deepStrictEqual",
+        "stack": "AssertionError: expected 500 to be one of [ 200, 401, 403, 503 ]\n    at Context.<anonymous> (/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js:78:30)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      }
+    },
+    {
+      "title": "should launch the POS app successfully",
+      "fullTitle": "UI Tests (Placeholder) should launch the POS app successfully",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/ui/placeholder.test.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "should display the login screen",
+      "fullTitle": "UI Tests (Placeholder) should display the login screen",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/ui/placeholder.test.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "should navigate to the cashier dashboard after login",
+      "fullTitle": "UI Tests (Placeholder) should navigate to the cashier dashboard after login",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/ui/placeholder.test.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [
+    {
+      "title": "GET /api/products dengan token palsu → 200 (public) atau 401",
+      "fullTitle": "Auth & Protected Routes Akses dengan JWT palsu/rusak GET /api/products dengan token palsu → 200 (public) atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 213,
+      "currentRetry": 0,
+      "err": {
+        "message": "expected 500 to be one of [ 200, 401, 403, 503 ]",
+        "showDiff": true,
+        "actual": 500,
+        "expected": [
+          200,
+          401,
+          403,
+          503
+        ],
+        "operator": "deepStrictEqual",
+        "stack": "AssertionError: expected 500 to be one of [ 200, 401, 403, 503 ]\n    at Context.<anonymous> (/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js:45:32)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      }
+    },
+    {
+      "title": "should return 400 atau 500 untuk items kosong",
+      "fullTitle": "Transactions API POST /api/checkout should return 400 atau 500 untuk items kosong",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 241,
+      "currentRetry": 0,
+      "err": {
+        "message": "expected 200 to be one of [ 400, 500 ]",
+        "showDiff": true,
+        "actual": 200,
+        "expected": [
+          400,
+          500
+        ],
+        "operator": "deepStrictEqual",
+        "stack": "AssertionError: expected 200 to be one of [ 400, 500 ]\n    at Context.<anonymous> (/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js:49:32)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      }
+    },
+    {
+      "title": "GET /api/transactions dengan JWT palsu → 200 (public) atau 401",
+      "fullTitle": "Security: Input Validation GET /api/transactions dengan JWT palsu → 200 (public) atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 194,
+      "currentRetry": 0,
+      "err": {
+        "message": "expected 500 to be one of [ 200, 401, 403, 503 ]",
+        "showDiff": true,
+        "actual": 500,
+        "expected": [
+          200,
+          401,
+          403,
+          503
+        ],
+        "operator": "deepStrictEqual",
+        "stack": "AssertionError: expected 500 to be one of [ 200, 401, 403, 503 ]\n    at Context.<anonymous> (/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js:78:30)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      }
+    }
+  ],
+  "passes": [
+    {
+      "title": "GET /api/products tanpa token → tetap bisa diakses (public) atau 401",
+      "fullTitle": "Auth & Protected Routes Akses tanpa Authorization header GET /api/products tanpa token → tetap bisa diakses (public) atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 1236,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/dashboard tanpa token → 200 atau 401",
+      "fullTitle": "Auth & Protected Routes Akses tanpa Authorization header GET /api/dashboard tanpa token → 200 atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 502,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/transactions tanpa token → 200 atau 401",
+      "fullTitle": "Auth & Protected Routes Akses tanpa Authorization header GET /api/transactions tanpa token → 200 atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 201,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/checkout dengan token palsu → 401 atau 400",
+      "fullTitle": "Auth & Protected Routes Akses dengan JWT palsu/rusak POST /api/checkout dengan token palsu → 401 atau 400",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/auth.test.js",
+      "duration": 210,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET / should return 200",
+      "fullTitle": "Health Check GET / should return 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/health.test.js",
+      "duration": 126,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET / should return status \"ok\"",
+      "fullTitle": "Health Check GET / should return status \"ok\"",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/health.test.js",
+      "duration": 121,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET / should return message and version",
+      "fullTitle": "Health Check GET / should return message and version",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/health.test.js",
+      "duration": 130,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "should return 200",
+      "fullTitle": "Transactions API GET /api/transactions should return 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 226,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "response harus punya field \"transactions\"",
+      "fullTitle": "Transactions API GET /api/transactions response harus punya field \"transactions\"",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 261,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "tiap transaksi harus punya id, total, status",
+      "fullTitle": "Transactions API GET /api/transactions tiap transaksi harus punya id, total, status",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 225,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "should return 400 untuk body kosong",
+      "fullTitle": "Transactions API POST /api/checkout should return 400 untuk body kosong",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 209,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "should return 200",
+      "fullTitle": "Transactions API GET /api/dashboard should return 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 488,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "response harus punya field omset dan transaksi",
+      "fullTitle": "Transactions API GET /api/dashboard response harus punya field omset dan transaksi",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 408,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/reports?range=today → 200",
+      "fullTitle": "Transactions API GET /api/reports GET /api/reports?range=today → 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 512,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "GET /api/reports?range=week → 200",
+      "fullTitle": "Transactions API GET /api/reports GET /api/reports?range=week → 200",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 411,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "response reports harus punya total_omset dan total_transaksi",
+      "fullTitle": "Transactions API GET /api/reports response reports harus punya total_omset dan total_transaksi",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/api/transactions.test.js",
+      "duration": 509,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/products dengan SQL injection di field nama → ditolak atau error",
+      "fullTitle": "Security: Input Validation POST /api/products dengan SQL injection di field nama → ditolak atau error",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 245,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/products dengan XSS di field nama → tidak di-echo balik",
+      "fullTitle": "Security: Input Validation POST /api/products dengan XSS di field nama → tidak di-echo balik",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 201,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/products dengan harga negatif → ditolak",
+      "fullTitle": "Security: Input Validation POST /api/products dengan harga negatif → ditolak",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 187,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/checkout dengan total negatif → ditolak",
+      "fullTitle": "Security: Input Validation POST /api/checkout dengan total negatif → ditolak",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 182,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "POST /api/checkout tanpa token → 200 (public) atau 401",
+      "fullTitle": "Security: Input Validation POST /api/checkout tanpa token → 200 (public) atau 401",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/security/auth-security.test.js",
+      "duration": 513,
+      "currentRetry": 0,
+      "speed": "slow",
+      "err": {}
+    },
+    {
+      "title": "should launch the POS app successfully",
+      "fullTitle": "UI Tests (Placeholder) should launch the POS app successfully",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/ui/placeholder.test.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "should display the login screen",
+      "fullTitle": "UI Tests (Placeholder) should display the login screen",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/ui/placeholder.test.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "should navigate to the cashier dashboard after login",
+      "fullTitle": "UI Tests (Placeholder) should navigate to the cashier dashboard after login",
+      "file": "/Users/muhammadrizky/Documents/testing/testing/ui/placeholder.test.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    }
+  ]
+}

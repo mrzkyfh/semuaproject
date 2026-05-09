@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OmniPOS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <div class="brand">
+          <div class="brand-mark">O</div>
+          <span>OmniPOS</span>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="register" type="button">
+            <span class="nav-icon">▣</span>
+            <span>Kasir</span>
+          </button>
+          <button class="nav-item" data-view="dashboard" type="button">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-view="inventory" type="button">
+            <span class="nav-icon">▤</span>
+            <span>Produk</span>
+          </button>
+          <button class="nav-item" data-view="reports" type="button">
+            <span class="nav-icon">▥</span>
+            <span>Laporan</span>
+          </button>
+          <button class="nav-item" data-view="assistant" type="button">
+            <span class="nav-icon">✦</span>
+            <span>AI Assistant</span>
+          </button>
+          <button class="nav-item" data-view="roadmap" type="button">
+            <span class="nav-icon">✓</span>
+            <span>Roadmap</span>
+          </button>
+        </nav>
+        <div class="nav-footer">
+          <button class="nav-item subtle" type="button">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </button>
+          <button class="nav-item subtle" type="button">
+            <span class="nav-icon">↪</span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Layar Transaksi (POS)</p>
+            <h1 id="view-title">Register</h1>
+          </div>
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="product-search" type="search" placeholder="Search products (F3)..." />
+          </label>
+          <div class="profile">
+            <button class="icon-button" type="button" aria-label="Notifikasi">♟</button>
+            <button class="icon-button" type="button" aria-label="Bantuan">?</button>
+            <div class="avatar">SM</div>
+            <div>
+              <strong>Store Manager</strong>
+              <span>Main Branch</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <section class="main-panel">
+            <section class="view active" id="register-view">
+              <div class="category-row" id="category-row"></div>
+              <div class="product-grid" id="product-grid"></div>
+            </section>
+
+            <section class="view" id="dashboard-view">
+              <div class="metrics-grid">
+                <article class="metric-card">
+                  <span>Omset Hari Ini</span>
+                  <strong>Rp 4.860.000</strong>
+                  <em>+12% dari kemarin</em>
+                </article>
+                <article class="metric-card">
+                  <span>Transaksi</span>
+                  <strong>84</strong>
+                  <em>Rata-rata Rp 57.857</em>
+                </article>
+                <article class="metric-card">
+                  <span>Produk Terjual</span>
+                  <strong>216</strong>
+                  <em>24 kategori aktif</em>
+                </article>
+                <article class="metric-card warn">
+                  <span>Stok Rendah</span>
+                  <strong>7</strong>
+                  <em>Perlu restock</em>
+                </article>
+              </div>
+              <div class="dashboard-band">
+                <div>
+                  <h2>Ringkasan penjualan</h2>
+                  <p>Monitor performa toko, tren omset, dan item prioritas dalam satu tampilan ringkas.</p>
+                </div>
+                <div class="chart-bars" aria-label="Grafik omset harian">
+                  <span style="height: 42%"></span>
+                  <span style="height: 66%"></span>
+                  <span style="height: 51%"></span>
+                  <span style="height: 82%"></span>
+                  <span style="height: 74%"></span>
+                  <span style="height: 92%"></span>
+                  <span style="height: 69%"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="view" id="inventory-view">
+              <div class="section-header">
+                <div>
+                  <h2>Manajemen Produk</h2>
+                  <p>Kelola katalog, harga, stok, kategori, dan status produk.</p>
+                </div>
+                <button class="primary small" type="button">Tambah Produk</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Produk</th>
+                      <th>Kategori</th>
+                      <th>Harga</th>
+                      <th>Stok</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-table"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="view" id="reports-view">
+              <div class="report-controls">
+                <button class="chip active" type="button">Hari ini</button>
+                <button class="chip" type="button">Minggu ini</button>
+                <button class="chip" type="button">Bulan ini</button>
+                <button class="chip" type="button">Custom</button>
+                <button class="outline" type="button">Export CSV</button>
+              </div>
+              <div class="reports-layout">
+                <div class="dashboard-band compact">
+                  <h2>Omset harian</h2>
+                  <div class="line-chart" aria-label="Line chart omset"></div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Produk Terlaris</th>
+                        <th>Qty</th>
+                        <th>Total Omset</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Artisan Sourdough</td><td>38</td><td>Rp 5.168.000</td></tr>
+                      <tr><td>Sea Salt Dark Choco</td><td>31</td><td>Rp 2.790.000</td></tr>
+                      <tr><td>Berry Granola Bowl</td><td>24</td><td>Rp 4.500.000</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <section class="view" id="assistant-view">
+              <div class="assistant-layout">
+                <div class="chat-window" id="chat-window">
+                  <div class="message ai">Halo, saya siap bantu cek omset, stok rendah, dan produk terlaris.</div>
+                  <div class="message user">Stok apa yang hampir habis?</div>
+                  <div class="message ai">Ada 7 produk di bawah batas minimum. Prioritas: Dark Roast Espresso, Yoga Mat, dan Organic Face Serum.</div>
+                </div>
+                <div class="quick-prompts">
+                  <button type="button" data-prompt="Omset hari ini berapa?">Omset hari ini</button>
+                  <button type="button" data-prompt="Produk apa yang paling laris?">Produk terlaris</button>
+                  <button type="button" data-prompt="Stok apa yang mau habis?">Stok mau habis</button>
+                </div>
+                <form class="chat-form" id="chat-form">
+                  <input id="chat-input" type="text" placeholder="Tulis pertanyaan bisnis..." />
+                  <button class="primary small" type="submit">Kirim</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="view" id="roadmap-view">
+              <div class="roadmap" id="roadmap"></div>
+            </section>
+          </section>
+
+          <aside class="order-panel">
+            <div class="order-head">
+              <div>
+                <h2>Current Order</h2>
+                <span class="muted">Terminal #01</span>
+              </div>
+              <span class="order-id">#TRX-9421</span>
+            </div>
+            <div class="order-actions">
+              <button type="button">Add Customer</button>
+              <button type="button">Apply Promo</button>
+            </div>
+            <div class="order-labels">
+              <span>Item</span>
+              <span>Price</span>
+            </div>
+            <div class="cart-list" id="cart-list"></div>
+            <div class="totals">
+              <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+              <div><span>Tax (8%)</span><strong id="tax">$0.00</strong></div>
+              <div class="grand-total"><span>Total</span><strong id="total">$0.00</strong></div>
+            </div>
+            <div class="payment-row">
+              <button class="payment active" type="button">Cash</button>
+              <button class="payment" type="button">Card</button>
+            </div>
+            <button class="primary pay" id="pay-button" type="button">Pay Now <span>→</span></button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="checkout-dialog">
+      <form method="dialog" class="checkout-card">
+        <div class="section-header">
+          <div>
+            <h2>Checkout</h2>
+            <p>Pilih metode bayar dan masukkan uang diterima.</p>
+          </div>
+          <button class="icon-button" value="cancel" type="submit">×</button>
+        </div>
+        <label>
+          Metode bayar
+          <select id="payment-method">
+            <option>Tunai</option>
+            <option>QRIS</option>
+            <option>Transfer</option>
+          </select>
+        </label>
+        <label>
+          Uang diterima
+          <input id="cash-received" type="number" min="0" step="1" />
+        </label>
+        <div class="receipt-box" id="receipt-box"></div>
+        <button class="primary" value="default" type="submit">Selesaikan Transaksi</button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

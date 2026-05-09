@@ -1,0 +1,28 @@
+name = "omzetai-backend"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Dev server configuration
+[dev]
+port = 8787
+
+# Cron trigger untuk laporan harian
+# Setiap hari jam 06:00 WIB (23:00 UTC previous day)
+[triggers]
+crons = ["0 23 * * *"]
+
+# Environment variables
+[vars]
+# Public variables (non-sensitive)
+
+# Secrets (set via: wrangler secret put SECRET_NAME)
+# SUPABASE_URL
+# SUPABASE_ANON_KEY
+# TELEGRAM_BOT_TOKEN
+# TELEGRAM_CHAT_ID
+
+[env.production]
+name = "omzetai-backend"
+
+[env.development]
+name = "omzetai-backend-dev"

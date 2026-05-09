@@ -1,0 +1,10 @@
+# Cloudflare Pages - Ignore cache files
+.next/cache/**
+cache/**
+*.log
+node_modules
+.git
+.env.local
+.env
+backend/
+scripts/

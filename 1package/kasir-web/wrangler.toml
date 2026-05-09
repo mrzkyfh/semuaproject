@@ -1,0 +1,10 @@
+name = "omzetai-frontend"
+compatibility_date = "2024-01-01"
+
+pages_build_output_dir = "out"
+
+[env.production]
+name = "omzetai-frontend"
+
+[env.production.vars]
+NEXT_PUBLIC_API_URL = "https://omzetai-backend.mrzkyfh.workers.dev"

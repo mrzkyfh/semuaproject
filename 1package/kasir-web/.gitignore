@@ -1,0 +1,18 @@
+.next
+node_modules
+.env
+.env.local
+*.log
+
+# Cloudflare Pages - exclude cache
+.next/cache
+.next/standalone
+
+# Cloudflare Workers - local dev vars
+backend/.dev.vars
+.dev.vars
+.wrangler
+
+# Mobile app - separate repo
+OmzetAi-Mobile/
+.DS_Store
