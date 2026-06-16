@@ -53,7 +53,7 @@ export function LoginPage() {
             <ShieldCheck className="h-8 w-8" />
           </div>
           <div>
-            <CardTitle className="mt-4 text-2xl md:text-3xl">Rumah Kue Nuraisah</CardTitle>
+            <CardTitle className="mt-4 text-2xl md:text-3xl">Portofolio QA ERP Sistem</CardTitle>
           </div>
         </CardHeader>
         <CardContent>

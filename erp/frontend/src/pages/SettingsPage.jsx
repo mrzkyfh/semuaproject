@@ -70,7 +70,7 @@ export function SettingsPage() {
 
       // Merge with new work time settings, ensure all required fields exist
       const payload = {
-        business_name: currentData.business_name || "Rumah Kue Nuraisah",
+        business_name: currentData.business_name || "Portofolio QA ERP Sistem",
         latitude: currentData.latitude !== undefined ? currentData.latitude : 0,
         longitude: currentData.longitude !== undefined ? currentData.longitude : 0,
         attendance_radius_meters: currentData.attendance_radius_meters || 100,
