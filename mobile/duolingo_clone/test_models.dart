@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dio/dio.dart';
 
 Future<void> testModel(String modelName) async {
@@ -15,7 +16,7 @@ Future<void> testModel(String modelName) async {
   );
 
   try {
-    final response = await dio.post<Map<String, dynamic>>(
+    await dio.post<Map<String, dynamic>>(
       '/chat/completions',
       data: {
         'model': modelName,
@@ -25,17 +26,17 @@ Future<void> testModel(String modelName) async {
         'max_completion_tokens': 5,
       },
     );
-    print('✅ Model "$modelName" WORKS!');
+    stdout.writeln('✅ Model "$modelName" WORKS!');
     return;
   } on DioException catch (e) {
-    print(
+    stderr.writeln(
       '❌ Model "$modelName" - ${e.response?.data?['message'] ?? e.message}',
     );
   }
 }
 
 void main() async {
-  print('🔍 Testing Cerebras Available Models...\n');
+  stdout.writeln('🔍 Testing Cerebras Available Models...\n');
 
   final models = [
     'claude-3.5-sonnet',
@@ -51,5 +52,5 @@ void main() async {
     await Future.delayed(Duration(milliseconds: 500));
   }
 
-  print('\n✅ Test selesai!');
+  stdout.writeln('\n✅ Test selesai!');
 }

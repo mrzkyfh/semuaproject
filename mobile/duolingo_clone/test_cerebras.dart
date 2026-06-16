@@ -1,7 +1,8 @@
+import 'dart:io';
 import 'package:dio/dio.dart';
 
 void main() async {
-  print('🔍 Testing Cerebras API Connection...\n');
+  stdout.writeln('🔍 Testing Cerebras API Connection...\n');
 
   final dio = Dio(
     BaseOptions(
@@ -17,7 +18,7 @@ void main() async {
   );
 
   try {
-    print('📤 Sending request to Cerebras API...');
+    stdout.writeln('📤 Sending request to Cerebras API...');
 
     final response = await dio.post<Map<String, dynamic>>(
       '/chat/completions',
@@ -30,15 +31,15 @@ void main() async {
       },
     );
 
-    print('✅ SUCCESS! Connected to Cerebras API\n');
-    print('Response: ${response.data}\n');
+    stdout.writeln('✅ SUCCESS! Connected to Cerebras API\n');
+    stdout.writeln('Response: ${response.data}\n');
   } on DioException catch (e) {
-    print('❌ Dio Error:\n');
-    print('   Status Code: ${e.response?.statusCode}');
-    print('   Message: ${e.message}');
-    print('   Response: ${e.response?.data}');
+    stderr.writeln('❌ Dio Error:\n');
+    stderr.writeln('   Status Code: ${e.response?.statusCode}');
+    stderr.writeln('   Message: ${e.message}');
+    stderr.writeln('   Response: ${e.response?.data}');
   } catch (e) {
-    print('❌ Unexpected Error: $e');
+    stderr.writeln('❌ Unexpected Error: $e');
   }
 
   exit(0);

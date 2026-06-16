@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dio/dio.dart';
 
 void main() async {
@@ -12,16 +13,16 @@ void main() async {
   );
 
   try {
-    print('🔍 Fetching available models from Cerebras API...\n');
+    stdout.writeln('🔍 Fetching available models from Cerebras API...\n');
 
     final response = await dio.get('/models');
 
-    print('✅ Available Models:');
+    stdout.writeln('✅ Available Models:');
     final models = response.data['data'] as List;
     for (var model in models) {
-      print('   - ${model['id']}');
+      stdout.writeln('   - ${model['id']}');
     }
   } catch (e) {
-    print('Error getting models: $e');
+    stderr.writeln('Error getting models: $e');
   }
 }

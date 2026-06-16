@@ -44,53 +44,56 @@ class _RiveCharacterState extends State<RiveCharacter> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
-        child: _buildContent(),
+        child: RiveAnimation.asset(
+          widget.riveAssetPath,
+          fit: widget.fit,
+          animations: widget.animationName == null ? const [] : [widget.animationName!],
+          stateMachines: widget.stateMachineName == null ? const [] : [widget.stateMachineName!],
+          placeHolder: const Center(child: Text('Loading Rive...')),
+          onInit: _onRiveInit,
+        ),
       ),
     );
   }
 
-  Widget _buildContent() {
-    return FutureBuilder<void>(
-      future: _loadAnimation(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Container(
-            color: Colors.grey.shade200,
-            child: const Center(child: CircularProgressIndicator()),
-          );
-        }
+  void _onRiveInit(Artboard artboard) {
+    if (widget.stateMachineName == null || widget.stateMachineInputs == null) return;
 
-        if (snapshot.hasError) {
-          return Container(
-            color: Colors.red.shade50,
-            child: Center(
-              child: Text(
-                'Error loading\n${widget.riveAssetPath}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 10, color: Colors.red),
-              ),
-            ),
-          );
-        }
-
-        // Animation loaded successfully - return placeholder
-        return Container(
-          color: Colors.grey.shade100,
-          child: Center(
-            child: Text(
-              widget.riveAssetPath.split('/').last,
-              style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        );
+    final controller = StateMachineController.fromArtboard(
+      artboard,
+      widget.stateMachineName!,
+      onStateChange: (String stateMachineName, String stateName) {
+        debugPrint('Rive state changed: $stateMachineName -> $stateName');
       },
     );
-  }
 
-  Future<void> _loadAnimation() async {
-    // Simulate loading animation
-    await Future.delayed(const Duration(milliseconds: 500));
-    debugPrint('Loaded: ${widget.riveAssetPath}');
+    if (controller == null) {
+      debugPrint('Rive state machine not found: ${widget.stateMachineName}');
+      return;
+    }
+
+    artboard.addController(controller);
+    debugPrint('Rive state machine initialized: ${widget.stateMachineName}');
+
+    for (final entry in widget.stateMachineInputs!.entries) {
+      final input = controller.findInput(entry.key);
+      if (input == null) {
+        debugPrint('Rive input not found: ${entry.key}');
+        continue;
+      }
+      final value = entry.value;
+      if (input is SMITrigger && value == true) {
+        input.fire();
+        debugPrint('Fired trigger input: ${entry.key}');
+      } else if (input is SMIBool && value is bool) {
+        input.value = value;
+        debugPrint('Set bool input: ${entry.key} = $value');
+      } else if (input is SMINumber && value is num) {
+        input.value = value.toDouble();
+        debugPrint('Set number input: ${entry.key} = $value');
+      } else {
+        debugPrint('Rive input type mismatch for ${entry.key}: ${value.runtimeType}');
+      }
+    }
   }
 }
