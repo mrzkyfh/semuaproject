@@ -14,7 +14,8 @@ class HomeScreen extends ConsumerWidget {
     final user = ref.watch(currentUserProvider);
 
     // Display name: use email prefix or fallback
-    final displayName = user?.userMetadata?['full_name'] as String? ??
+    final displayName =
+        user?.userMetadata?['full_name'] as String? ??
         user?.email?.split('@').first ??
         'there';
 
@@ -42,7 +43,9 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 20.0, vertical: 12.0),
+                    horizontal: 20.0,
+                    vertical: 12.0,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -98,7 +101,10 @@ class HomeScreen extends ConsumerWidget {
                   padding: EdgeInsets.symmetric(horizontal: 20),
                   child: _StatsShimmer(),
                 ),
-                error: (e, s) => const SizedBox.shrink(),
+                error: (e, s) => Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: _buildProgressErrorCard(ref),
+                ),
                 data: (progress) => Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: LayoutBuilder(
@@ -159,16 +165,49 @@ class HomeScreen extends ConsumerWidget {
                     children: [
                       ClipRRect(
                         borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(16)),
+                          top: Radius.circular(16),
+                        ),
                         child: Container(
-                          height: 180,
-                          color: AppTheme.borderGray.withValues(alpha: 0.2),
-                          child: Center(
-                            child: Icon(
-                              Icons.image_outlined,
-                              size: 60,
-                              color: AppTheme.textLight.withValues(alpha: 0.5),
+                          height: 170,
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                Color(0xFF2563EB),
+                                Color(0xFFFB923C),
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
                             ),
+                          ),
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                right: -24,
+                                top: -28,
+                                child: Icon(
+                                  Icons.calculate_rounded,
+                                  size: 132,
+                                  color: Colors.white24,
+                                ),
+                              ),
+                              Positioned(
+                                left: 22,
+                                bottom: 22,
+                                child: Row(
+                                  children: [
+                                    _LessonIcon(
+                                      icon: Icons.translate_rounded,
+                                      color: AppTheme.primaryBlue,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    _LessonIcon(
+                                      icon: Icons.calculate_rounded,
+                                      color: AppTheme.tertiaryOrange,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -181,14 +220,17 @@ class HomeScreen extends ConsumerWidget {
                               children: [
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 8, vertical: 4),
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: AppTheme.primaryBlue
-                                        .withValues(alpha: 0.1),
+                                    color: AppTheme.primaryBlue.withValues(
+                                      alpha: 0.1,
+                                    ),
                                     borderRadius: BorderRadius.circular(100),
                                   ),
                                   child: const Text(
-                                    'PELAJARAN SAAT INI',
+                                    'LANJUTKAN BELAJAR',
                                     style: TextStyle(
                                       color: AppTheme.primaryBlue,
                                       fontSize: 12,
@@ -199,7 +241,7 @@ class HomeScreen extends ConsumerWidget {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  '• Unit 4: Idiom Bisnis',
+                                  'Bahasa Inggris + Matematika',
                                   style: TextStyle(
                                     color: AppTheme.textLight,
                                     fontSize: 12,
@@ -210,7 +252,7 @@ class HomeScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 12),
                             const Text(
-                              'Seni Negosiasi',
+                              'Pilih Materi Quiz',
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
@@ -220,7 +262,7 @@ class HomeScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              'Kuasai frasa umum dalam rapat penting dan diskusi kontrak.',
+                              'Latih Bahasa Inggris atau Matematika, kumpulkan bintang, dan tambah XP harianmu.',
                               style: TextStyle(
                                 fontSize: 16,
                                 color: AppTheme.textLight,
@@ -236,7 +278,9 @@ class HomeScreen extends ConsumerWidget {
                                   backgroundColor: AppTheme.primaryBlue,
                                   foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(
-                                      vertical: 12, horizontal: 24),
+                                    vertical: 12,
+                                    horizontal: 24,
+                                  ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -284,7 +328,7 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () => _showQuickAccessSheet(context),
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero,
                         minimumSize: Size.zero,
@@ -313,7 +357,8 @@ class HomeScreen extends ConsumerWidget {
                       context,
                       icon: Icons.smart_toy,
                       title: 'Chat AI',
-                      description: 'Latih percakapan dengan tutor AI kami yang suportif.',
+                      description:
+                          'Latih percakapan dengan tutor AI kami yang suportif.',
                       onTap: () => context.push('/chat'),
                     ),
                     const SizedBox(height: 16),
@@ -321,7 +366,8 @@ class HomeScreen extends ConsumerWidget {
                       context,
                       icon: Icons.quiz,
                       title: 'Kuis Harian',
-                      description: 'Uji pengetahuanmu dan kumpulkan poin bonus hari ini.',
+                      description:
+                          'Uji pengetahuanmu dan kumpulkan poin bonus hari ini.',
                       onTap: () => context.push('/quiz'),
                     ),
                     const SizedBox(height: 16),
@@ -329,8 +375,9 @@ class HomeScreen extends ConsumerWidget {
                       context,
                       icon: Icons.menu_book,
                       title: 'Kata-kataku',
-                      description: 'Ulangi kata-kata yang sudah kamu pelajari minggu ini.',
-                      onTap: () {},
+                      description:
+                          'Ulangi kata-kata yang sudah kamu pelajari minggu ini.',
+                      onTap: () => context.push('/vocabulary'),
                     ),
                   ],
                 ),
@@ -345,6 +392,118 @@ class HomeScreen extends ConsumerWidget {
   }
 
   // ── Helpers ──────────────────────────────────────────────────────────────────
+
+  Widget _buildProgressErrorCard(WidgetRef ref) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF7ED),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFFED7AA), width: 2),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.wifi_off_rounded,
+            color: AppTheme.tertiaryOrange,
+            size: 28,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'Progress belum bisa dimuat. Coba refresh sebentar lagi.',
+              style: TextStyle(
+                color: AppTheme.textMain,
+                fontSize: 13,
+                height: 1.4,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () => ref.invalidate(userProgressProvider),
+            child: const Text('Refresh'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showQuickAccessSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 42,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppTheme.borderGray,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                _buildSheetAction(
+                  context,
+                  sheetContext,
+                  icon: Icons.smart_toy,
+                  title: 'Chat AI',
+                  route: '/chat',
+                ),
+                _buildSheetAction(
+                  context,
+                  sheetContext,
+                  icon: Icons.quiz,
+                  title: 'Quiz',
+                  route: '/quiz',
+                ),
+                _buildSheetAction(
+                  context,
+                  sheetContext,
+                  icon: Icons.menu_book,
+                  title: 'Kata-kataku',
+                  route: '/vocabulary',
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildSheetAction(
+    BuildContext context,
+    BuildContext sheetContext, {
+    required IconData icon,
+    required String title,
+    required String route,
+  }) {
+    return ListTile(
+      leading: Icon(icon, color: AppTheme.primaryBlue),
+      title: Text(
+        title,
+        style: const TextStyle(
+          fontWeight: FontWeight.w700,
+          color: AppTheme.textMain,
+        ),
+      ),
+      trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+      onTap: () {
+        Navigator.of(sheetContext).pop();
+        context.push(route);
+      },
+    );
+  }
 
   Widget _buildStatCard({
     required IconData icon,
@@ -559,6 +718,36 @@ class HomeScreen extends ConsumerWidget {
 }
 
 // ── Shimmer placeholder while loading ────────────────────────────────────────
+class _LessonIcon extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+
+  const _LessonIcon({
+    required this.icon,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 58,
+      height: 58,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Icon(icon, color: color, size: 30),
+    );
+  }
+}
+
 class _StatsShimmer extends StatelessWidget {
   const _StatsShimmer();
 

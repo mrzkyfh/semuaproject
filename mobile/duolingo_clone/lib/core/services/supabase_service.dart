@@ -68,7 +68,7 @@ class SupabaseService {
     await client.from('user_progress').upsert({
       'user_id': userId,
       ...progress,
-    });
+    }, onConflict: 'user_id');
   }
 
   // Quiz level progress methods
@@ -77,7 +77,7 @@ class SupabaseService {
   ) async {
     final response = await client
         .from('quiz_level_progress')
-        .select()
+        .select('level_id, stars, completed')
         .eq('user_id', userId);
     return List<Map<String, dynamic>>.from(response);
   }
@@ -87,11 +87,20 @@ class SupabaseService {
     required int levelId,
     required int stars,
   }) async {
+    final existing = await client
+        .from('quiz_level_progress')
+        .select('stars')
+        .eq('user_id', userId)
+        .eq('level_id', levelId)
+        .maybeSingle();
+    final existingStars = (existing?['stars'] as num?)?.toInt() ?? 0;
+    final bestStars = existingStars > stars ? existingStars : stars;
+
     await client.from('quiz_level_progress').upsert({
       'user_id': userId,
       'level_id': levelId,
-      'stars': stars,
-      'completed': stars > 0,
+      'stars': bestStars,
+      'completed': true,
     }, onConflict: 'user_id,level_id');
   }
 

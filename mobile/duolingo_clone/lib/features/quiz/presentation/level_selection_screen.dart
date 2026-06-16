@@ -9,11 +9,32 @@ import '../data/quiz_level_model.dart';
 import 'quiz_screen.dart';
 
 class LevelSelectionScreen extends ConsumerWidget {
-  const LevelSelectionScreen({super.key});
+  final String title;
+  final String progressLabel;
+  final Color accentColor;
+  final List<QuizLevel> levels;
+
+  LevelSelectionScreen.english({super.key})
+      : title = 'Pelajaran Bahasa Inggris',
+        progressLabel = 'Progres Inggris Kamu',
+        accentColor = AppTheme.primaryBlue,
+        levels = QuizData.getEnglishLevels();
+
+  LevelSelectionScreen.math({super.key})
+      : title = 'Pelajaran Matematika',
+        progressLabel = 'Progres Matematika Kamu',
+        accentColor = AppTheme.tertiaryOrange,
+        levels = QuizData.getMathLevels();
+
+  LevelSelectionScreen({super.key})
+      : title = 'Pelajaran Bahasa Inggris',
+        progressLabel = 'Progres Inggris Kamu',
+        accentColor = AppTheme.primaryBlue,
+        levels = QuizData.getEnglishLevels();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final baseLevels = QuizData.getLevels();
+    final baseLevels = levels;
     final progressAsync = ref.watch(quizLevelProgressProvider);
 
     return progressAsync.when(
@@ -24,13 +45,17 @@ class LevelSelectionScreen extends ConsumerWidget {
         body: Center(child: Text('Error: $e')),
       ),
       data: (starsMap) {
+        final levelIds = baseLevels.map((level) => level.id).toSet();
+        final subjectStarsMap = {
+          for (final entry in starsMap.entries)
+            if (levelIds.contains(entry.key)) entry.key: entry.value,
+        };
         // Merge saved stars into levels and unlock next level
-        final levels = _mergeLevels(baseLevels, starsMap);
+        final levels = _mergeLevels(baseLevels, subjectStarsMap);
         final totalStars =
-            starsMap.values.fold(0, (sum, s) => sum + s);
+            subjectStarsMap.values.fold(0, (sum, s) => sum + s);
         final maxStars = levels.length * 3;
-        final completedCount =
-            starsMap.values.where((s) => s > 0).length;
+        final completedCount = subjectStarsMap.length;
         final overallProgress =
             levels.isEmpty ? 0.0 : completedCount / levels.length;
 
@@ -40,14 +65,16 @@ class LevelSelectionScreen extends ConsumerWidget {
             backgroundColor: Colors.transparent,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new_rounded,
-                  color: AppTheme.primaryBlue),
+              icon: Icon(
+                Icons.arrow_back_ios_new_rounded,
+                color: accentColor,
+              ),
               onPressed: () {
                 if (Navigator.of(context).canPop()) context.pop();
               },
             ),
             title: Text(
-              'Pelajaran Bahasa Inggris',
+              title,
               style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.bold,
                 fontSize: 20,
@@ -68,7 +95,7 @@ class LevelSelectionScreen extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.primaryBlue.withValues(alpha: 0.1),
+                        color: accentColor.withValues(alpha: 0.1),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
@@ -80,7 +107,7 @@ class LevelSelectionScreen extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Progres Kamu',
+                            progressLabel,
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -91,8 +118,7 @@ class LevelSelectionScreen extends ConsumerWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
-                              color: AppTheme.primaryBlue
-                                  .withValues(alpha: 0.1),
+                              color: accentColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
@@ -100,7 +126,7 @@ class LevelSelectionScreen extends ConsumerWidget {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: AppTheme.primaryBlue,
+                                color: accentColor,
                               ),
                             ),
                           ),
@@ -112,8 +138,9 @@ class LevelSelectionScreen extends ConsumerWidget {
                         child: LinearProgressIndicator(
                           value: overallProgress,
                           backgroundColor: AppTheme.borderGray,
-                          valueColor: const AlwaysStoppedAnimation<Color>(
-                              AppTheme.primaryBlue),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            accentColor,
+                          ),
                           minHeight: 8,
                         ),
                       ),
@@ -156,7 +183,10 @@ class LevelSelectionScreen extends ConsumerWidget {
                       itemCount: levels.length,
                       itemBuilder: (context, index) {
                         return _buildLevelCard(
-                            context, levels[index], index + 1);
+                          context,
+                          levels[index],
+                          index + 1,
+                        );
                       },
                     ),
                   ),
@@ -170,13 +200,14 @@ class LevelSelectionScreen extends ConsumerWidget {
   }
 
   // Merge base levels with saved stars from Supabase
-  List<QuizLevel> _mergeLevels(
-      List<QuizLevel> base, Map<int, int> starsMap) {
-    return base.map((level) {
+  List<QuizLevel> _mergeLevels(List<QuizLevel> base, Map<int, int> starsMap) {
+    return base.asMap().entries.map((entry) {
+      final index = entry.key;
+      final level = entry.value;
       final savedStars = starsMap[level.id] ?? 0;
-      // Level 1 always unlocked; others unlock if previous level completed
-      final prevCompleted = level.id == 1 ||
-          (starsMap[level.id - 1] ?? 0) > 0;
+      final previousLevelId = index == 0 ? null : base[index - 1].id;
+      final prevCompleted =
+          index == 0 || starsMap.containsKey(previousLevelId);
       return level.copyWith(
         stars: savedStars,
         isLocked: !prevCompleted,
@@ -185,7 +216,10 @@ class LevelSelectionScreen extends ConsumerWidget {
   }
 
   Widget _buildLevelCard(
-      BuildContext context, QuizLevel level, int levelNumber) {
+    BuildContext context,
+    QuizLevel level,
+    int levelNumber,
+  ) {
     final isUnlocked = !level.isLocked;
     final hasStars = level.stars > 0;
 
@@ -208,14 +242,14 @@ class LevelSelectionScreen extends ConsumerWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isUnlocked
-                ? AppTheme.primaryBlue.withValues(alpha: 0.2)
+                ? accentColor.withValues(alpha: 0.2)
                 : Colors.grey.withValues(alpha: 0.3),
             width: 2,
           ),
           boxShadow: isUnlocked
               ? [
                   BoxShadow(
-                    color: AppTheme.primaryBlue.withValues(alpha: 0.1),
+                    color: accentColor.withValues(alpha: 0.1),
                     blurRadius: 15,
                     offset: const Offset(0, 5),
                   ),
@@ -232,7 +266,7 @@ class LevelSelectionScreen extends ConsumerWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   color: isUnlocked
-                      ? AppTheme.primaryBlue
+                      ? accentColor
                       : Colors.grey.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -282,14 +316,17 @@ class LevelSelectionScreen extends ConsumerWidget {
                       );
                     }),
                   ] else if (isUnlocked) ...[
-                    const Icon(Icons.play_circle_outline,
-                        color: AppTheme.primaryBlue, size: 16),
+                    Icon(
+                      Icons.play_circle_outline,
+                      color: accentColor,
+                      size: 16,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       'Mulai',
                       style: GoogleFonts.lexend(
                         fontSize: 12,
-                        color: AppTheme.primaryBlue,
+                        color: accentColor,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

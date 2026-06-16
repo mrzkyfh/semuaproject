@@ -32,6 +32,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
   int _correctAnswers = 0;
   int _lives = _maxLives;
   bool _isGameOver = false;
+  bool _isSavingResult = false;
 
   late AnimationController _heartShakeController;
   late Animation<double> _heartShakeAnimation;
@@ -49,8 +50,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
       duration: const Duration(milliseconds: 400),
     );
     _heartShakeAnimation = Tween<double>(begin: 0, end: 8).animate(
-      CurvedAnimation(
-          parent: _heartShakeController, curve: Curves.elasticIn),
+      CurvedAnimation(parent: _heartShakeController, curve: Curves.elasticIn),
     );
   }
 
@@ -64,8 +64,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
     if (_selectedIndex == null || _isGameOver) return;
 
     if (!_isAnswerChecked) {
-      final isCorrect =
-          _selectedIndex == _currentQuestion.correctAnswerIndex;
+      final isCorrect = _selectedIndex == _currentQuestion.correctAnswerIndex;
       setState(() {
         _isAnswerChecked = true;
         _isAnswerCorrect = isCorrect;
@@ -100,8 +99,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
 
   // ── Calculate stars ──────────────────────────────────────────────────────────
   int _calculateStars() {
-    final percentage =
-        (_correctAnswers / widget.level.questions.length) * 100;
+    final percentage = (_correctAnswers / widget.level.questions.length) * 100;
     if (percentage >= 90) return 3;
     if (percentage >= 70) return 2;
     if (percentage >= 50) return 1;
@@ -110,6 +108,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
 
   // ── Save progress to Supabase ────────────────────────────────────────────────
   Future<void> _saveProgress(int stars) async {
+    final bestStars =
+        widget.level.stars > stars ? widget.level.stars : stars;
+
+    saveLocalQuizStars(ref, widget.level.id, bestStars);
+    ref.invalidate(quizLevelProgressProvider);
+
     final user = ref.read(currentUserProvider);
     if (user == null) return;
 
@@ -119,7 +123,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
     await SupabaseService.saveQuizLevelProgress(
       userId: user.id,
       levelId: widget.level.id,
-      stars: stars,
+      stars: bestStars,
     );
 
     // Add XP to user progress
@@ -131,7 +135,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
     await SupabaseService.saveQuizResult({
       'user_id': user.id,
       'level_id': widget.level.id,
-      'score': ((_correctAnswers / widget.level.questions.length) * 100).toInt(),
+      'score': ((_correctAnswers / widget.level.questions.length) * 100)
+          .toInt(),
       'total_questions': widget.level.questions.length,
       'correct_answers': _correctAnswers,
       'stars': stars,
@@ -143,9 +148,26 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
   }
 
   // ── Finish quiz ──────────────────────────────────────────────────────────────
-  void _finishQuiz() {
+  Future<void> _finishQuiz() async {
+    if (_isSavingResult) return;
+
     final stars = _calculateStars();
-    _saveProgress(stars);
+    setState(() => _isSavingResult = true);
+    try {
+      await _saveProgress(stars);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Progress belum tersimpan. Coba cek koneksi kamu.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSavingResult = false);
+    }
+
+    if (!mounted) return;
     _showQuizResults(stars);
   }
 
@@ -201,6 +223,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                       _correctAnswers = 0;
                       _lives = _maxLives;
                       _isGameOver = false;
+                      _isSavingResult = false;
                     });
                   },
                   style: ElevatedButton.styleFrom(
@@ -245,8 +268,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
   // ── Results dialog ───────────────────────────────────────────────────────────
   void _showQuizResults(int stars) {
     if (!mounted) return;
-    final percentage =
-        (_correctAnswers / widget.level.questions.length) * 100;
+    final percentage = (_correctAnswers / widget.level.questions.length) * 100;
     final xp = xpForStars(stars);
 
     showDialog(
@@ -276,10 +298,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
               stars == 3
                   ? '🎉 Sempurna!'
                   : stars == 2
-                      ? '👏 Bagus Sekali!'
-                      : stars == 1
-                          ? '💪 Usaha Bagus!'
-                          : '😅 Coba Lagi!',
+                  ? '👏 Bagus Sekali!'
+                  : stars == 1
+                  ? '💪 Usaha Bagus!'
+                  : '😅 Coba Lagi!',
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
@@ -312,7 +334,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
             if (xp > 0)
               Container(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 20, vertical: 10),
+                  horizontal: 20,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: AppTheme.primaryBlue.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(100),
@@ -320,8 +344,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.bolt,
-                        color: AppTheme.primaryBlue, size: 20),
+                    const Icon(
+                      Icons.bolt,
+                      color: AppTheme.primaryBlue,
+                      size: 20,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       '+$xp XP',
@@ -389,6 +416,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                     _correctAnswers = 0;
                     _lives = _maxLives;
                     _isGameOver = false;
+                    _isSavingResult = false;
                   });
                 },
                 child: Text(
@@ -443,12 +471,17 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
             // ── Top bar ──────────────────────────────────────────────────────
             Padding(
               padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0, vertical: 8.0),
+                horizontal: 16.0,
+                vertical: 8.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.close,
-                        color: AppTheme.textLight, size: 28),
+                    icon: const Icon(
+                      Icons.close,
+                      color: AppTheme.textLight,
+                      size: 28,
+                    ),
                     onPressed: () {
                       if (Navigator.of(context).canPop()) context.pop();
                     },
@@ -476,8 +509,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                     },
                     child: Row(
                       children: [
-                        const Icon(Icons.favorite,
-                            color: AppTheme.dangerRed, size: 26),
+                        const Icon(
+                          Icons.favorite,
+                          color: AppTheme.dangerRed,
+                          size: 26,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           '$_lives',
@@ -496,74 +532,84 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
 
             // ── Question content ─────────────────────────────────────────────
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: _getDifficultyColor(),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            _getDifficultyLabel(),
-                            style: GoogleFonts.lexend(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: _getDifficultyColor(),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              _getDifficultyLabel(),
+                              style: GoogleFonts.lexend(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'Soal ${_currentQuestionIndex + 1} dari ${widget.level.questions.length}',
-                          style: GoogleFonts.lexend(
-                            fontSize: 12,
-                            color: AppTheme.textLight,
+                          const SizedBox(width: 8),
+                          Text(
+                            'Soal ${_currentQuestionIndex + 1} dari ${widget.level.questions.length}',
+                            style: GoogleFonts.lexend(
+                              fontSize: 12,
+                              color: AppTheme.textLight,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    Text(
-                      _currentQuestion.question,
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textMain,
-                        height: 1.3,
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 32),
-                    Expanded(
-                      child: GridView.builder(
+                      const SizedBox(height: 24),
+                      Text(
+                        _currentQuestion.question,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textMain,
+                          height: 1.3,
+                        ),
+                      ),
+                      const SizedBox(height: 32),
+                      GridView.builder(
                         physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: 1.2,
-                          crossAxisSpacing: 16,
-                          mainAxisSpacing: 16,
-                        ),
+                              crossAxisCount: 2,
+                              childAspectRatio: 1.2,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
                         itemCount: _currentQuestion.options.length,
                         itemBuilder: (context, index) {
+                          final isCorrectAnswer =
+                              index == _currentQuestion.correctAnswerIndex;
+                          final isSelectedWrong = _isAnswerChecked &&
+                              _selectedIndex == index &&
+                              !isCorrectAnswer;
+
                           return OptionCard(
                             text: _currentQuestion.options[index],
                             isSelected: _selectedIndex == index,
-                            onTap: _isAnswerChecked
-                                ? () {}
-                                : () => setState(
-                                    () => _selectedIndex = index),
+                            isCorrect: _isAnswerChecked && isCorrectAnswer,
+                            isWrong: isSelectedWrong,
+                            isDisabled: _isAnswerChecked,
+                            onTap: () => setState(() => _selectedIndex = index),
                           );
                         },
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -588,8 +634,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
       shadowColor = AppTheme.primaryGreenShadow;
       textColor = Colors.white;
     } else if (_isAnswerChecked) {
-      buttonText =
-          _currentQuestionIndex < widget.level.questions.length - 1
+      buttonText = _isSavingResult
+          ? 'MENYIMPAN...'
+          : _currentQuestionIndex < widget.level.questions.length - 1
               ? 'LANJUT'
               : 'SELESAI';
       if (_isAnswerCorrect) {
@@ -606,12 +653,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: 24.0, vertical: 24.0),
+      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
       decoration: BoxDecoration(
         color: bgColor,
         border: const Border(
-            top: BorderSide(color: AppTheme.borderGray, width: 2)),
+          top: BorderSide(color: AppTheme.borderGray, width: 2),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -630,10 +677,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                 Text(
                   _isAnswerCorrect ? 'Hebat!' : 'Salah!',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: _isAnswerCorrect
-                            ? AppTheme.primaryGreen
-                            : AppTheme.dangerRed,
-                      ),
+                    color: _isAnswerCorrect
+                        ? AppTheme.primaryGreen
+                        : AppTheme.dangerRed,
+                  ),
                 ),
               ],
             ),
@@ -647,6 +694,21 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                   fontWeight: FontWeight.bold,
                 ),
               ),
+            ],
+            if (_currentQuestion.explanation != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                _currentQuestion.explanation!,
+                style: GoogleFonts.lexend(
+                  fontSize: 13,
+                  color: _isAnswerCorrect
+                      ? AppTheme.primaryGreen
+                      : AppTheme.dangerRed,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+            if (!_isAnswerCorrect) ...[
               // Show remaining lives
               const SizedBox(height: 8),
               Row(
@@ -660,9 +722,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                   ),
                   ...List.generate(_maxLives, (i) {
                     return Icon(
-                      i < _lives
-                          ? Icons.favorite
-                          : Icons.favorite_border,
+                      i < _lives ? Icons.favorite : Icons.favorite_border,
                       color: AppTheme.dangerRed,
                       size: 18,
                     );
@@ -677,7 +737,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
             color: buttonColor,
             shadowColor: shadowColor,
             textColor: textColor,
-            onPressed: _lives > 0 ? _onCheckAnswer : () {},
+            enabled: _lives > 0 &&
+                !_isSavingResult &&
+                (_selectedIndex != null || _isAnswerChecked),
+            onPressed: _onCheckAnswer,
           ),
         ],
       ),

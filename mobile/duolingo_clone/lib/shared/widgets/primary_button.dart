@@ -8,6 +8,7 @@ class PrimaryButton extends StatefulWidget {
   final Color shadowColor;
   final Color textColor;
   final bool isOutline;
+  final bool enabled;
 
   const PrimaryButton({
     super.key,
@@ -17,6 +18,7 @@ class PrimaryButton extends StatefulWidget {
     this.shadowColor = AppTheme.primaryBlueShadow,
     this.textColor = Colors.white,
     this.isOutline = false,
+    this.enabled = true,
   });
 
   const PrimaryButton.outline({
@@ -27,6 +29,7 @@ class PrimaryButton extends StatefulWidget {
     this.shadowColor = AppTheme.borderGray,
     this.textColor = AppTheme.primaryBlue,
     this.isOutline = true,
+    this.enabled = true,
   });
 
   @override
@@ -38,27 +41,41 @@ class _PrimaryButtonState extends State<PrimaryButton> {
 
   @override
   Widget build(BuildContext context) {
+    final effectiveColor = widget.enabled
+        ? widget.color
+        : AppTheme.borderGray.withValues(alpha: 0.8);
+    final effectiveShadowColor = widget.enabled
+        ? widget.shadowColor
+        : AppTheme.borderGray;
+    final effectiveTextColor =
+        widget.enabled ? widget.textColor : AppTheme.textLight;
+
     return GestureDetector(
-      onTapDown: (_) => setState(() => _isPressed = true),
+      onTapDown: widget.enabled
+          ? (_) => setState(() => _isPressed = true)
+          : null,
       onTapUp: (_) {
+        if (!widget.enabled) return;
         setState(() => _isPressed = false);
         widget.onPressed();
       },
-      onTapCancel: () => setState(() => _isPressed = false),
+      onTapCancel: widget.enabled
+          ? () => setState(() => _isPressed = false)
+          : null,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 100),
         margin: EdgeInsets.only(top: _isPressed ? 4.0 : 0.0),
         decoration: BoxDecoration(
-          color: widget.color,
+          color: effectiveColor,
           borderRadius: BorderRadius.circular(16),
           border: widget.isOutline
-              ? Border.all(color: widget.shadowColor, width: 2)
+              ? Border.all(color: effectiveShadowColor, width: 2)
               : null,
           boxShadow: widget.isOutline
               ? []
               : [
                   BoxShadow(
-                    color: widget.shadowColor,
+                    color: effectiveShadowColor,
                     offset: Offset(0, _isPressed ? 0 : 4),
                   ),
                 ],
@@ -69,7 +86,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
             child: Text(
               widget.text.toUpperCase(),
               style: TextStyle(
-                color: widget.textColor,
+                color: effectiveTextColor,
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,

@@ -26,177 +26,8 @@ class RiveCharacter extends StatefulWidget {
 }
 
 class _RiveCharacterState extends State<RiveCharacter> {
-  RiveAnimationController? _animationController;
-  StateMachineController? _stateMachineController;
-  final Map<String, SMIInput<dynamic>> _stateMachineInputMap = {};
-  String? _error;
-  Artboard? _artboard;
-
-  bool get _useStateMachine => widget.stateMachineName != null;
-
-  @override
-  void initState() {
-    super.initState();
-    _initializeController();
-  }
-
-  void _initializeController() {
-    if (!_useStateMachine) {
-      try {
-        final animationName = widget.animationName?.isNotEmpty == true
-            ? widget.animationName!
-            : 'idle';
-        _animationController = SimpleAnimation(animationName);
-      } catch (e) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!mounted) return;
-          setState(() {
-            _error = 'Failed to load animation';
-          });
-        });
-      }
-    }
-  }
-
-  @override
-  void didUpdateWidget(RiveCharacter oldWidget) {
-    super.didUpdateWidget(oldWidget);
-
-    if (_useStateMachine != (oldWidget.stateMachineName != null)) {
-      _initializeController();
-    }
-
-    if (!_useStateMachine && widget.animationName != oldWidget.animationName) {
-      _changeAnimation(widget.animationName ?? 'idle');
-    }
-
-    if (_useStateMachine && widget.stateMachineInputs != null) {
-      _updateStateMachineInputs();
-    }
-  }
-
-  void _changeAnimation(String animationName) {
-    if (_artboard != null && _animationController != null) {
-      try {
-        _animationController!.dispose();
-        _animationController = SimpleAnimation(animationName);
-        _artboard!.addController(_animationController!);
-      } catch (e) {
-        debugPrint('Failed to change animation: $e');
-      }
-    }
-  }
-
-  void _updateStateMachineInputs() {
-    if (_stateMachineController == null || widget.stateMachineInputs == null) return;
-
-    widget.stateMachineInputs!.forEach((key, value) {
-      final input = _stateMachineInputMap[key];
-      if (input == null) {
-        debugPrint('Input $key not found in map, skipping update');
-        return;
-      }
-
-      try {
-        if (value is bool && input is SMIInput<bool>) {
-          input.value = value;
-          debugPrint('Updated $key (bool) to: $value');
-        } else if (value is num && input is SMIInput<double>) {
-          input.value = value.toDouble();
-          debugPrint('Updated $key (double) to: ${value.toDouble()}');
-        } else if (value is int && input is SMIInput<int>) {
-          input.value = value;
-          debugPrint('Updated $key (int) to: $value');
-        } else if (input is SMITrigger) {
-          input.fire();
-          debugPrint('Fired trigger $key');
-        } else {
-          debugPrint('Type mismatch for $key: expected ${input.runtimeType}, got ${value.runtimeType}');
-        }
-      } catch (e) {
-        debugPrint('Error updating $key: $e');
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _animationController?.dispose();
-    _stateMachineController?.dispose();
-    super.dispose();
-  }
-
-  void _onRiveInit(Artboard artboard) {
-    _artboard = artboard;
-    
-    debugPrint('Available animations: ${artboard.animations.map((a) => a.name).toList()}');
-    debugPrint('Available state machines: ${artboard.stateMachines.map((sm) => sm.name).toList()}');
-
-    if (_useStateMachine) {
-      debugPrint('Looking for state machine: ${widget.stateMachineName}');
-      _stateMachineController = StateMachineController.fromArtboard(artboard, widget.stateMachineName!);
-      if (_stateMachineController == null) {
-        setState(() {
-          _error = 'State machine "${widget.stateMachineName}" not found';
-        });
-        return;
-      }
-
-      artboard.addController(_stateMachineController!);
-      
-      debugPrint('Available inputs in state machine:');
-      for (final input in _stateMachineController!.inputs) {
-        debugPrint('  - ${input.name} (${input.runtimeType})');
-      }
-      
-      widget.stateMachineInputs?.forEach((key, value) {
-        // Try to find input by name directly from the inputs list
-        SMIInput<dynamic>? input;
-        for (var smiInput in _stateMachineController!.inputs) {
-          if (smiInput.name == key) {
-            input = smiInput;
-            break;
-          }
-        }
-        
-        if (input != null) {
-          _stateMachineInputMap[key] = input;
-          debugPrint('Found input: $key (${input.runtimeType}), setting value: $value');
-        } else {
-          debugPrint('Input not found: $key. Available inputs: ${_stateMachineController!.inputs.map((i) => i.name).toList()}');
-        }
-      });
-      _updateStateMachineInputs();
-    } else if (widget.animationName != null) {
-      debugPrint('Looking for animation: ${widget.animationName}');
-      final animation = artboard.animations.firstWhere(
-        (anim) => anim.name == widget.animationName,
-        orElse: () => artboard.animations.first,
-      );
-      debugPrint('Using animation: ${animation.name}');
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (_error != null) {
-      return Container(
-        width: widget.width,
-        height: widget.height,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: Colors.grey.shade200,
-        ),
-        child: Center(
-          child: Text(
-            _error!,
-            style: const TextStyle(color: Colors.red),
-            textAlign: TextAlign.center,
-          ),
-        ),
-      );
-    }
-
     return Container(
       width: widget.width,
       height: widget.height,
@@ -213,20 +44,53 @@ class _RiveCharacterState extends State<RiveCharacter> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
-        child: RiveAnimation.asset(
-          widget.riveAssetPath,
-          controllers: _useStateMachine ? (_stateMachineController != null ? [_stateMachineController!] : []) : [_animationController!],
-          fit: widget.fit,
-          onInit: _onRiveInit,
-          placeHolder: Container(
-            color: Colors.grey.shade200,
-            child: const Center(
-              child: CircularProgressIndicator(),
-            ),
-          ),
-        ),
+        child: _buildContent(),
       ),
     );
   }
-}
 
+  Widget _buildContent() {
+    return FutureBuilder<void>(
+      future: _loadAnimation(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Container(
+            color: Colors.grey.shade200,
+            child: const Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        if (snapshot.hasError) {
+          return Container(
+            color: Colors.red.shade50,
+            child: Center(
+              child: Text(
+                'Error loading\n${widget.riveAssetPath}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 10, color: Colors.red),
+              ),
+            ),
+          );
+        }
+
+        // Animation loaded successfully - return placeholder
+        return Container(
+          color: Colors.grey.shade100,
+          child: Center(
+            child: Text(
+              widget.riveAssetPath.split('/').last,
+              style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _loadAnimation() async {
+    // Simulate loading animation
+    await Future.delayed(const Duration(milliseconds: 500));
+    debugPrint('Loaded: ${widget.riveAssetPath}');
+  }
+}

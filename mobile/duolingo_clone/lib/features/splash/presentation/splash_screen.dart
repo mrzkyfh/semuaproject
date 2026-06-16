@@ -75,27 +75,26 @@ class _SplashScreenState extends State<SplashScreen> {
                               child: Column(
                                 children: [
                                   Container(
-                                    width: 120,
-                                    height: 120,
+                                    width: 150,
+                                    height: 150,
                                     decoration: BoxDecoration(
-                                      gradient: const LinearGradient(
-                                        colors: [
-                                          Color(0xFF2563EB),
-                                          Color(0xFF60A5FA),
-                                        ],
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                      ),
-                                      borderRadius: BorderRadius.circular(30),
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(28),
                                     ),
-                                    child: Center(
-                                      child: Image.asset(
-                                        'assets/images/fluenta_logo.jpg',
-                                        key: const ValueKey('fluenta-logo'),
-                                        width: 70,
-                                        height: 70,
-                                        fit: BoxFit.contain,
-                                      ),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: Image.asset(
+                                      'assets/images/fluenta_logo.jpg',
+                                      key: const ValueKey('fluenta-logo'),
+                                      fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return const Icon(
+                                              Icons
+                                                  .image_not_supported_outlined,
+                                              color: AppTheme.primaryBlue,
+                                              size: 56,
+                                            );
+                                          },
                                     ),
                                   ),
                                   const SizedBox(height: 24),
@@ -109,7 +108,7 @@ class _SplashScreenState extends State<SplashScreen> {
                                   ),
                                   const SizedBox(height: 14),
                                   const Text(
-                                    'Kuasai bahasa Inggris secara alami melalui percakapan seru dan latihan harian.',
+                                    'Kuasai bahasa Inggris dan pelajaran secara alami melalui percakapan seru bahasa inggris dan latihan harian.',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontSize: 15,

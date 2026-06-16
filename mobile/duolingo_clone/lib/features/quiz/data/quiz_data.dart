@@ -2,6 +2,10 @@ import 'quiz_level_model.dart';
 
 class QuizData {
   static List<QuizLevel> getLevels() {
+    return getEnglishLevels();
+  }
+
+  static List<QuizLevel> getEnglishLevels() {
     return [
       // Level 1 - Basic Introduction
       QuizLevel(
@@ -238,6 +242,241 @@ class QuizData {
             options: ['Black', 'White', 'Grey', 'Brown'],
             correctAnswerIndex: 1,
             explanation: '"White" artinya "Putih"',
+            difficulty: 'hard',
+          ),
+        ],
+      ),
+    ];
+  }
+
+  static List<QuizLevel> getMathLevels() {
+    return [
+      QuizLevel(
+        id: 101,
+        title: 'Penjumlahan Dasar',
+        description: 'Latihan menjumlahkan angka kecil',
+        totalQuestions: 5,
+        category: 'Matematika',
+        isLocked: false,
+        progress: 0.0,
+        questions: [
+          QuizQuestion(
+            question: 'Berapakah 2 + 3?',
+            options: ['4', '5', '6', '7'],
+            correctAnswerIndex: 1,
+            explanation: '2 + 3 = 5.',
+            difficulty: 'easy',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 7 + 1?',
+            options: ['6', '7', '8', '9'],
+            correctAnswerIndex: 2,
+            explanation: 'Jika 7 ditambah 1, hasilnya 8.',
+            difficulty: 'easy',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 4 + 6?',
+            options: ['8', '9', '10', '12'],
+            correctAnswerIndex: 2,
+            explanation: '4 + 6 = 10.',
+            difficulty: 'easy',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 9 + 5?',
+            options: ['13', '14', '15', '16'],
+            correctAnswerIndex: 1,
+            explanation: '9 + 5 = 14.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 12 + 8?',
+            options: ['18', '19', '20', '21'],
+            correctAnswerIndex: 2,
+            explanation: '12 + 8 = 20.',
+            difficulty: 'medium',
+          ),
+        ],
+      ),
+      QuizLevel(
+        id: 102,
+        title: 'Pengurangan Dasar',
+        description: 'Latihan mengurangi angka dengan mudah',
+        totalQuestions: 5,
+        category: 'Matematika',
+        isLocked: true,
+        progress: 0.0,
+        questions: [
+          QuizQuestion(
+            question: 'Berapakah 5 - 2?',
+            options: ['2', '3', '4', '5'],
+            correctAnswerIndex: 1,
+            explanation: '5 dikurangi 2 sama dengan 3.',
+            difficulty: 'easy',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 10 - 4?',
+            options: ['5', '6', '7', '8'],
+            correctAnswerIndex: 1,
+            explanation: '10 - 4 = 6.',
+            difficulty: 'easy',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 15 - 7?',
+            options: ['6', '7', '8', '9'],
+            correctAnswerIndex: 2,
+            explanation: '15 - 7 = 8.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 20 - 9?',
+            options: ['9', '10', '11', '12'],
+            correctAnswerIndex: 2,
+            explanation: '20 - 9 = 11.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 30 - 16?',
+            options: ['12', '13', '14', '15'],
+            correctAnswerIndex: 2,
+            explanation: '30 - 16 = 14.',
+            difficulty: 'hard',
+          ),
+        ],
+      ),
+      QuizLevel(
+        id: 103,
+        title: 'Perkalian',
+        description: 'Pahami perkalian sebagai penjumlahan berulang',
+        totalQuestions: 5,
+        category: 'Matematika',
+        isLocked: true,
+        progress: 0.0,
+        questions: [
+          QuizQuestion(
+            question: 'Berapakah 2 x 4?',
+            options: ['6', '8', '10', '12'],
+            correctAnswerIndex: 1,
+            explanation: '2 x 4 sama dengan 4 + 4 = 8.',
+            difficulty: 'easy',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 3 x 5?',
+            options: ['12', '15', '18', '20'],
+            correctAnswerIndex: 1,
+            explanation: '3 x 5 = 15.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 6 x 4?',
+            options: ['20', '22', '24', '26'],
+            correctAnswerIndex: 2,
+            explanation: '6 x 4 = 24.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 7 x 8?',
+            options: ['54', '56', '58', '64'],
+            correctAnswerIndex: 1,
+            explanation: '7 x 8 = 56.',
+            difficulty: 'hard',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 9 x 6?',
+            options: ['48', '52', '54', '60'],
+            correctAnswerIndex: 2,
+            explanation: '9 x 6 = 54.',
+            difficulty: 'hard',
+          ),
+        ],
+      ),
+      QuizLevel(
+        id: 104,
+        title: 'Pembagian',
+        description: 'Latihan membagi bilangan dengan hasil bulat',
+        totalQuestions: 5,
+        category: 'Matematika',
+        isLocked: true,
+        progress: 0.0,
+        questions: [
+          QuizQuestion(
+            question: 'Berapakah 8 : 2?',
+            options: ['2', '3', '4', '5'],
+            correctAnswerIndex: 2,
+            explanation: '8 dibagi 2 sama dengan 4.',
+            difficulty: 'easy',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 12 : 3?',
+            options: ['3', '4', '5', '6'],
+            correctAnswerIndex: 1,
+            explanation: '12 : 3 = 4.',
+            difficulty: 'easy',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 25 : 5?',
+            options: ['4', '5', '6', '7'],
+            correctAnswerIndex: 1,
+            explanation: '25 : 5 = 5.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 42 : 6?',
+            options: ['6', '7', '8', '9'],
+            correctAnswerIndex: 1,
+            explanation: '42 : 6 = 7.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 72 : 9?',
+            options: ['7', '8', '9', '10'],
+            correctAnswerIndex: 1,
+            explanation: '72 : 9 = 8.',
+            difficulty: 'hard',
+          ),
+        ],
+      ),
+      QuizLevel(
+        id: 105,
+        title: 'Campuran',
+        description: 'Gabungan operasi hitung sederhana',
+        totalQuestions: 5,
+        category: 'Matematika',
+        isLocked: true,
+        progress: 0.0,
+        questions: [
+          QuizQuestion(
+            question: 'Berapakah 4 + 3 x 2?',
+            options: ['10', '12', '14', '16'],
+            correctAnswerIndex: 0,
+            explanation: 'Kerjakan perkalian dulu: 3 x 2 = 6, lalu 4 + 6 = 10.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah (8 + 4) : 3?',
+            options: ['3', '4', '5', '6'],
+            correctAnswerIndex: 1,
+            explanation: '8 + 4 = 12, lalu 12 : 3 = 4.',
+            difficulty: 'medium',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 20 - 2 x 5?',
+            options: ['8', '10', '12', '15'],
+            correctAnswerIndex: 1,
+            explanation: '2 x 5 = 10, lalu 20 - 10 = 10.',
+            difficulty: 'hard',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 6 x 3 - 4?',
+            options: ['12', '13', '14', '15'],
+            correctAnswerIndex: 2,
+            explanation: '6 x 3 = 18, lalu 18 - 4 = 14.',
+            difficulty: 'hard',
+          ),
+          QuizQuestion(
+            question: 'Berapakah 9 + 12 : 4?',
+            options: ['10', '11', '12', '13'],
+            correctAnswerIndex: 2,
+            explanation: '12 : 4 = 3, lalu 9 + 3 = 12.',
             difficulty: 'hard',
           ),
         ],

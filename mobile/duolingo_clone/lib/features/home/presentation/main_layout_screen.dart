@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../chat_ai/presentation/chat_screen.dart';
 import '../../profile/presentation/profile_screen.dart';
-import '../../quiz/presentation/level_selection_screen.dart';
+import '../../quiz/presentation/subject_selection_screen.dart';
 import '../../vocabulary/presentation/vocabulary_screen.dart';
 import 'home_screen.dart';
 
@@ -20,7 +20,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const ChatScreen(),
-    const LevelSelectionScreen(),
+    const SubjectSelectionScreen(),
     const VocabularyScreen(),
     const ProfileScreen(),
   ];
