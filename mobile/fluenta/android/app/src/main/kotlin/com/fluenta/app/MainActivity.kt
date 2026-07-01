@@ -1,4 +1,4 @@
-package com.example.fluenta
+package com.fluenta.app
 
 import io.flutter.embedding.android.FlutterActivity
 

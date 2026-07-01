@@ -157,39 +157,49 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
 
     final xp = xpForStars(stars);
 
-    // Save level stars
-    await SupabaseService.saveQuizLevelProgress(
-      userId: user.id,
-      levelId: widget.level.id,
-      stars: stars,
-    );
+    try {
+      await SupabaseService.saveQuizLevelProgress(
+        userId: user.id,
+        levelId: widget.level.id,
+        stars: stars,
+      );
 
-    // Add XP to user progress
-    if (xp > 0) {
-      await ref.read(userProgressControllerProvider.notifier).addXp(xp);
+      if (xp > 0) {
+        await ref.read(userProgressControllerProvider.notifier).addXp(xp);
+      }
+
+      await SupabaseService.saveQuizResult({
+        'user_id': user.id,
+        'level_id': widget.level.id,
+        'score': ((_correctAnswers / widget.level.questions.length) * 100)
+            .toInt(),
+        'total_questions': widget.level.questions.length,
+        'correct_answers': _correctAnswers,
+        'stars': stars,
+        'xp_earned': xp,
+      });
+
+      ref.invalidate(quizLevelProgressProvider);
+    } catch (e) {
+      // Progress gagal disimpan — tampilkan snackbar jika widget masih aktif.
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Gagal menyimpan progres. Coba ulangi nanti.'),
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
     }
-
-    // Save quiz result
-    await SupabaseService.saveQuizResult({
-      'user_id': user.id,
-      'level_id': widget.level.id,
-      'score': ((_correctAnswers / widget.level.questions.length) * 100)
-          .toInt(),
-      'total_questions': widget.level.questions.length,
-      'correct_answers': _correctAnswers,
-      'stars': stars,
-      'xp_earned': xp,
-    });
-
-    // Invalidate quiz progress so level selection refreshes
-    ref.invalidate(quizLevelProgressProvider);
   }
 
   // ── Finish quiz ──────────────────────────────────────────────────────────────
   void _finishQuiz() {
     final stars = _calculateStars();
-    _saveProgress(stars);
+    // Tampilkan hasil dulu, simpan progress di background.
+    // _showQuizResults bisa langsung karena tidak bergantung pada hasil save.
     _showQuizResults(stars);
+    _saveProgress(stars);
   }
 
   void _restartQuiz() {
@@ -873,7 +883,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
             if (!_isAnswerCorrect) ...[
               const SizedBox(height: AppSpacing.xs),
               Text(
-                'Jawaban benar: ${_currentQuestion.options[_currentQuestion.correctAnswerIndex]}',
+                'Jawaban benar: ${_currentQuestion.isArrange ? _currentQuestion.correctSentence : _currentQuestion.options[_currentQuestion.correctAnswerIndex]}',
                 style: AppTypography.bodySm.copyWith(
                   color: AppColors.danger,
                   fontWeight: FontWeight.bold,

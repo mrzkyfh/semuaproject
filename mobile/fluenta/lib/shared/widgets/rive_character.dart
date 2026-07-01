@@ -131,37 +131,26 @@ class _RiveCharacterState extends State<RiveCharacter> {
   }
 
   void _onRiveInit(Artboard artboard) {
+    if (!mounted) return; // Widget mungkin sudah di-dispose saat asset selesai load.
     _artboard = artboard;
 
-    debugPrint(
-      'Available animations: ${artboard.animations.map((a) => a.name).toList()}',
-    );
-    debugPrint(
-      'Available state machines: ${artboard.stateMachines.map((sm) => sm.name).toList()}',
-    );
-
     if (_useStateMachine) {
-      debugPrint('Looking for state machine: ${widget.stateMachineName}');
       _stateMachineController = StateMachineController.fromArtboard(
         artboard,
         widget.stateMachineName!,
       );
       if (_stateMachineController == null) {
-        setState(() {
-          _error = 'State machine "${widget.stateMachineName}" not found';
-        });
+        if (mounted) {
+          setState(() {
+            _error = 'State machine "${widget.stateMachineName}" not found';
+          });
+        }
         return;
       }
 
       artboard.addController(_stateMachineController!);
 
-      debugPrint('Available inputs in state machine:');
-      for (final input in _stateMachineController!.inputs) {
-        debugPrint('  - ${input.name} (${input.runtimeType})');
-      }
-
       widget.stateMachineInputs?.forEach((key, value) {
-        // Try to find input by name directly from the inputs list
         SMIInput<dynamic>? input;
         for (var smiInput in _stateMachineController!.inputs) {
           if (smiInput.name == key) {
@@ -169,26 +158,9 @@ class _RiveCharacterState extends State<RiveCharacter> {
             break;
           }
         }
-
-        if (input != null) {
-          _stateMachineInputMap[key] = input;
-          debugPrint(
-            'Found input: $key (${input.runtimeType}), setting value: $value',
-          );
-        } else {
-          debugPrint(
-            'Input not found: $key. Available inputs: ${_stateMachineController!.inputs.map((i) => i.name).toList()}',
-          );
-        }
+        if (input != null) _stateMachineInputMap[key] = input;
       });
       _updateStateMachineInputs();
-    } else if (widget.animationName != null) {
-      debugPrint('Looking for animation: ${widget.animationName}');
-      final animation = artboard.animations.firstWhere(
-        (anim) => anim.name == widget.animationName,
-        orElse: () => artboard.animations.first,
-      );
-      debugPrint('Using animation: ${animation.name}');
     }
   }
 

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -53,14 +51,25 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       now: DateTime.now(),
     );
 
-    // Simpan jadwal baru (tidak menunggu agar transisi mulus).
-    unawaited(SupabaseService.updateVocabularyReview(card['id'], {
+    // Simpan di background agar transisi kartu tetap mulus.
+    // Jika gagal, tampilkan snackbar — state lokal tetap maju karena
+    // konsistensi akhir dijamin oleh retry review berikutnya.
+    SupabaseService.updateVocabularyReview(card['id'], {
       'repetitions': srs.repetitions,
       'interval_days': srs.intervalDays,
       'ease': srs.ease,
       'mastery': srs.mastery,
       'next_review_at': srs.nextReviewAt.toUtc().toIso8601String(),
-    }));
+    }).catchError((e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Gagal menyimpan review. Cek koneksi internet.'),
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+    });
 
     setState(() {
       _reviewed++;

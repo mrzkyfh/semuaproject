@@ -392,7 +392,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     ),
                     GestureDetector(
-                      onTap: () => context.go('/register'),
+                      onTap: () => context.push('/register'),
                       child: Text(
                         'Daftar Sekarang',
                         style: AppTypography.body.copyWith(
@@ -405,7 +405,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 GestureDetector(
-                  onTap: () => context.go('/admin-login'),
+                  onTap: () => context.push('/admin-login'),
                   child: Text(
                     'Login Admin',
                     style: AppTypography.bodySm.copyWith(

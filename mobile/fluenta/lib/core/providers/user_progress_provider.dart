@@ -4,9 +4,22 @@ import '../domain/daily_progress.dart';
 import '../models/user_progress_model.dart';
 import '../services/supabase_service.dart';
 
+// ─── Auth state stream (internal) ────────────────────────────────────────────
+// Menyimak onAuthStateChange sehingga semua consumer otomatis rebuild saat
+// user login/logout/refresh token — tanpa mengubah tipe currentUserProvider.
+final _authStateProvider = StreamProvider<User?>((ref) {
+  return Supabase.instance.client.auth.onAuthStateChange.map(
+    (event) => event.session?.user,
+  );
+});
+
 // ─── Raw current user provider ───────────────────────────────────────────────
+// Tipe tetap Provider<User?> agar semua consumer tidak perlu diubah,
+// tapi kini reaktif karena watch _authStateProvider.
 final currentUserProvider = Provider<User?>((ref) {
-  return Supabase.instance.client.auth.currentUser;
+  // Gunakan nilai stream jika sudah tersedia; fallback ke snapshot saat cold.
+  return ref.watch(_authStateProvider).value ??
+      Supabase.instance.client.auth.currentUser;
 });
 
 // ─── User progress provider (fetch + realtime) ───────────────────────────────

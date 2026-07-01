@@ -38,6 +38,13 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _conversationMode = false;
   String _currentAnimation = 'idle';
 
+  @override
+  void dispose() {
+    _textController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   void _switchMode(bool conversation) {
     if (conversation == _conversationMode) return;
     setState(() {

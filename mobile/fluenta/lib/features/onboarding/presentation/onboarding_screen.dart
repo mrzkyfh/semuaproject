@@ -50,26 +50,33 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Future<void> _startPlacement() async {
     setState(() => _loadingQuestions = true);
-    final levels = await ref.read(quizContentProvider.future);
+    try {
+      final levels = await ref.read(quizContentProvider.future);
 
-    // Ambil hingga 5 soal pilihan ganda dari beberapa level sebagai placement.
-    final pool = <QuizQuestion>[];
-    for (final level in levels) {
-      for (final q in level.questions) {
-        if (!q.isArrange) pool.add(q);
+      // Ambil hingga 5 soal pilihan ganda dari beberapa level sebagai placement.
+      final pool = <QuizQuestion>[];
+      for (final level in levels) {
+        for (final q in level.questions) {
+          if (!q.isArrange) pool.add(q);
+        }
       }
+      if (!mounted) return;
+      setState(() {
+        _placement = pool.take(5).toList();
+        _loadingQuestions = false;
+        if (_placement.isEmpty) {
+          _finish(level: 1);
+        } else {
+          _step = 1;
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loadingQuestions = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal memuat soal: $e')),
+      );
     }
-    if (!mounted) return;
-    setState(() {
-      _placement = pool.take(5).toList();
-      _loadingQuestions = false;
-      if (_placement.isEmpty) {
-        // Tidak ada soal → langsung selesai dengan level default.
-        _finish(level: 1);
-      } else {
-        _step = 1;
-      }
-    });
   }
 
   void _answer(int index) {
